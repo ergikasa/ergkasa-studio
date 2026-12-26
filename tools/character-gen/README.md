@@ -14,7 +14,7 @@ Nga rrënja e repos, pas `pnpm install`:
 
 ```bash
 python -m pip install -r tools/character-gen/requirements.txt
-# te .env: DASHSCOPE_API_KEY dhe QWEN_WORKSPACE_ID
+# te .env: DASHSCOPE_API_KEY (QWEN_WORKSPACE_ID nuk është i detyrueshëm)
 pnpm character:create check       # a është gjithçka gati? nuk kërkon asnjë figurë
 pnpm character:create example     # Dritani, nga historia e shembullit
 ```
@@ -31,7 +31,8 @@ Rezultati: `storage/characters/dritan/`. Dosja `storage/` nuk hyn në Git.
 
 - `--budget N`: më së shumti sa figura lejohet të kërkojë (4 nëse nuk thuhet).
 - `--model ID`: një model tjetër i të njëjtit shërbim, p.sh. `qwen-image-2.1-turbo`.
-- `QWEN_WORKSPACE_ID` ka formën `llm-...`; mund të vihet edhe e gjithë "API Host" nga konsola.
+- `QWEN_WORKSPACE_ID` ka formën `llm-...` (jo vetëm shifra); mund të vihet edhe e gjithë "API Host" nga konsola. Pa të
+  përdoret adresa e përbashkët e Singaporit.
 - `--paint cloudflare`: Cloudflare Workers AI (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`).
 - Çdo figurë që kthehet ruhet te `storage/characters/_pictures/`.
 

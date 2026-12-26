@@ -5,6 +5,7 @@ before it can cost more than allowed."""
 import base64
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -118,7 +119,7 @@ class Painter:
 
 
 class Qwen(Painter):
-    """Alibaba Cloud Model Studio, Singapore. DASHSCOPE_API_KEY and QWEN_WORKSPACE_ID in .env"""
+    """Alibaba Cloud Model Studio, Singapore. DASHSCOPE_API_KEY (and QWEN_WORKSPACE_ID) in .env"""
 
     SHARED = "https://dashscope-intl.aliyuncs.com"  # the older address, for the keys of every workspace in Singapore
     PATH = "/api/v1/services/aigc/multimodal-generation/generation"
@@ -127,23 +128,25 @@ class Qwen(Painter):
         super().__init__(budget, keep)
         s.key = env("DASHSCOPE_API_KEY")
         s.model = model or env("QWEN_IMAGE_MODEL", False) or "qwen-image-3.0"
-        # the id alone, or the whole "API Host" as the console shows it
-        s.workspace = env("QWEN_WORKSPACE_ID").split("//")[-1].split("/")[0].split(".")[0].strip()
-        base = (env("QWEN_BASE_URL", False) or "").rstrip("/")
-        s.host = base or f"https://{s.workspace}.ap-southeast-1.maas.aliyuncs.com"
+        # the id alone, or the whole "API Host" as the console shows it; without one the shared address is used
+        s.workspace = (env("QWEN_WORKSPACE_ID", False) or "").split("//")[-1].split("/")[0].split(".")[0].strip()
+        own = f"https://{s.workspace}.ap-southeast-1.maas.aliyuncs.com" if s.workspace else s.SHARED
+        s.host = (env("QWEN_BASE_URL", False) or own).rstrip("/")
 
     def post(s, host, body, wait=600, tries=4):
         head = {"Content-Type": "application/json", "Authorization": "Bearer " + s.key}
         return call(host + s.PATH, json.dumps(body).encode(), head, s.key, wait, tries)
 
     def probe(s, host):
-        """(works, what it says): a small request without a prompt. It cannot make a picture, but the key, the IP address and
-        the address of the workspace are looked at first"""
+        """(takes the key, what it says): a small request without a prompt. It cannot make a picture, but the key, the IP address
+        and the workspace are looked at first. Only a complaint about the missing prompt means that all of these are right"""
         try:
             s.post(host, {"model": s.model, "input": {}, "parameters": {}}, 30, 2)
         except PaintError as e:
             t = str(e)
-            return "answered 400" in t and "Arrearage" not in t, t
+            wrong = re.search("endpoint|workspace|arrearage|access|denied|api-?key|quota", t, re.I)
+            asks = re.search("invalid_?parameter|empty(input|parameters)|required|messages", t, re.I)
+            return bool("answered 400" in t and asks and not wrong), t
         return True, "answered"
 
     def look(s):
@@ -151,15 +154,15 @@ class Qwen(Painter):
         name = lambda h: h.split("//")[-1]
         good, said = s.probe(s.host)
         if good:
-            return True, f"takes the key at {name(s.host)} ({said[:160]})"
-        if "cannot be reached" not in said or s.host == s.SHARED:
+            return True, f"takes the key at {name(s.host)}"
+        if s.host == s.SHARED or not re.search("cannot be reached|endpoint|workspace", said, re.I):
             return False, said
         good, other = s.probe(s.SHARED)
         if good:
-            first, s.host = s.host, s.SHARED
-            return (
-                True,
-                f"takes the key at {name(s.SHARED)}, but {name(first)} closes the line: is QWEN_WORKSPACE_ID right?",
+            s.host = s.SHARED
+            return True, (
+                f"takes the key at {name(s.SHARED)}. QWEN_WORKSPACE_ID={s.workspace} is not used: {said}. "
+                "Put the id that starts with llm- there, or leave it empty"
             )
         return False, f"{name(s.host)}: {said} | {name(s.SHARED)}: {other}"
 
