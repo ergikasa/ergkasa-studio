@@ -309,7 +309,6 @@ def attach(A, C, rep, sheet, names=None):
     own = np.float32(rep["colours"]["skin"])
     f0, m0 = S["C"]["neutral"]
     H, W = m0.shape
-    p.im[p.m > 0]
     sk = cv2.cvtColor(np.float32(q["skin"]).reshape(1, 1, 3), cv2.COLOR_LAB2BGR)[0, 0] * 255
     b0 = np.array(C["torso"]["box"], float)
     # how thick the lines are here and on the body
@@ -337,7 +336,6 @@ def attach(A, C, rep, sheet, names=None):
         w = ink + (w - ink) * min(more / r, 1)
         return f * (1 - w[..., None]) + np.float32([24, 22, 26]) * w[..., None]
 
-    [min(k * 1.0, 9)]
     out = {}
     under = q["under"]
     ub, ue = q["neck"], q["edges"]
@@ -400,7 +398,12 @@ def attach(A, C, rep, sheet, names=None):
     if under:  # the clothes lie over the neck
         cx, cy = np.array(rep["face"]["collar"], float).T * K
         X = np.arange(A.w)
-        cut = np.interp(X, cx, cy)
+        cut = np.interp(X, cx, cy).astype(np.float32)
+        # the outline of the old neck stands on the collar like a thorn: anything narrower than three lines goes
+        n = 2 * int(1.6 * rep["line"] * K) + 1
+        cut = cv2.morphologyEx(cut[None], cv2.MORPH_CLOSE, np.ones((1, n), np.uint8), borderType=cv2.BORDER_REPLICATE)[
+            0
+        ]
         top = np.clip(yy - cut[None] + 0.5, 0, 1)
         A.hcut = np.float32(1)
     else:  # neck on neck; the chin may hang lower in front of it
