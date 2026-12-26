@@ -40,15 +40,15 @@ def png(im, most=None):
     return cv2.imencode(".png", im)[1].tobytes()
 
 
-def call(url, data, headers, secret, wait=300):
+def call(url, data, headers, secret, wait=600, tries=4):
     """one request; busy servers are asked again, everything else is said plainly and without the key"""
-    for i in range(4):
+    for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=wait) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             t = e.read()[:600].decode("utf-8", "replace").replace(secret or "\0", "***")
-            if e.code in (429, 500, 502, 503, 504) and i < 3:
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
                 time.sleep(float(os.environ.get("PAINT_WAIT", 8)) * (i + 1))
                 continue
             raise PaintError(f"the image service answered {e.code}: {t}")
@@ -58,10 +58,18 @@ def call(url, data, headers, secret, wait=300):
                 raise PaintError(
                     f"no answer from the image service in {wait} seconds; look at the usage there before trying again"
                 )
-            if i < 3:
+            if i < tries - 1:
                 time.sleep(float(os.environ.get("PAINT_WAIT", 8)) * (i + 1))
                 continue
             raise PaintError(f"the image service cannot be reached: {str(e)[:200]}")
+
+
+def jpg(im, side):
+    """a reference picture: a fifth of the size of a PNG, no difference that a person sees"""
+    k = min(1, side / max(im.shape[:2]))
+    if k < 1:
+        im = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    return cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tobytes()
 
 
 def read(f):
@@ -81,11 +89,15 @@ def picture(b):
 
 class Painter:
     size = (2048, 1152)
+    looked = False
+
+    def look(s):  # (works, what to say); a painter that cannot tell beforehand says so
+        return True, "is not asked beforehand"
 
     def __init__(s, budget, keep):
         s.left = budget
         s.used = 0
-        s.units = 0
+        s.back = s.units = 0
         s.keep = keep
         s.when = time.strftime("%Y%m%d-%H%M%S")  # pictures of earlier runs stay
         if keep:
@@ -96,10 +108,11 @@ class Painter:
             raise PaintError(f"the budget of {s.used} pictures is used up")
         s.left -= 1
         s.used += 1
-        s.units += 1 + len(refs)
         t = time.time()
         im = s.ask(prompt, [r if isinstance(r, np.ndarray) else cv2.imread(r, cv2.IMREAD_COLOR) for r in refs])
         s.seconds = time.time() - t
+        s.back += 1
+        s.units += 1 + len(refs)
         cv2.imwrite(f"{s.keep}/{s.when}_{s.used:02d}_{kind}.png", im)
         return im
 
@@ -107,31 +120,62 @@ class Painter:
 class Qwen(Painter):
     """Alibaba Cloud Model Studio, Singapore. DASHSCOPE_API_KEY and QWEN_WORKSPACE_ID in .env"""
 
+    SHARED = "https://dashscope-intl.aliyuncs.com"  # the older address, for the keys of every workspace in Singapore
+    PATH = "/api/v1/services/aigc/multimodal-generation/generation"
+
     def __init__(s, budget, keep, model=None):
         super().__init__(budget, keep)
         s.key = env("DASHSCOPE_API_KEY")
         s.model = model or env("QWEN_IMAGE_MODEL", False) or "qwen-image-3.0"
-        s.host = env("QWEN_BASE_URL", False) or f"https://{env('QWEN_WORKSPACE_ID')}.ap-southeast-1.maas.aliyuncs.com"
+        # the id alone, or the whole "API Host" as the console shows it
+        s.workspace = env("QWEN_WORKSPACE_ID").split("//")[-1].split("/")[0].split(".")[0].strip()
+        base = (env("QWEN_BASE_URL", False) or "").rstrip("/")
+        s.host = base or f"https://{s.workspace}.ap-southeast-1.maas.aliyuncs.com"
+
+    def post(s, host, body, wait=600, tries=4):
+        head = {"Content-Type": "application/json", "Authorization": "Bearer " + s.key}
+        return call(host + s.PATH, json.dumps(body).encode(), head, s.key, wait, tries)
+
+    def probe(s, host):
+        """(works, what it says): a small request without a prompt. It cannot make a picture, but the key, the IP address and
+        the address of the workspace are looked at first"""
+        try:
+            s.post(host, {"model": s.model, "input": {}, "parameters": {}}, 30, 2)
+        except PaintError as e:
+            t = str(e)
+            return "answered 400" in t and "Arrearage" not in t, t
+        return True, "answered"
+
+    def look(s):
+        """tries the address in use, then the shared one; keeps the one that works. Returns (works, what to say)"""
+        name = lambda h: h.split("//")[-1]
+        good, said = s.probe(s.host)
+        if good:
+            return True, f"takes the key at {name(s.host)} ({said[:160]})"
+        if "cannot be reached" not in said or s.host == s.SHARED:
+            return False, said
+        good, other = s.probe(s.SHARED)
+        if good:
+            first, s.host = s.host, s.SHARED
+            return (
+                True,
+                f"takes the key at {name(s.SHARED)}, but {name(first)} closes the line: is QWEN_WORKSPACE_ID right?",
+            )
+        return False, f"{name(s.host)}: {said} | {name(s.SHARED)}: {other}"
 
     def ask(s, prompt, refs):
-        c = [{"image": "data:image/png;base64," + base64.b64encode(png(r, 2048)).decode()} for r in refs[:3]] + [
-            {"text": prompt}
-        ]
-        b = json.dumps(
-            {
-                "model": s.model,
-                "input": {"messages": [{"role": "user", "content": c}]},
-                "parameters": {"n": 1, "size": "%d*%d" % s.size, "prompt_extend": False, "watermark": False},
-            }
-        ).encode()
-        r = json.loads(
-            call(
-                s.host + "/api/v1/services/aigc/multimodal-generation/generation",
-                b,
-                {"Content-Type": "application/json", "Authorization": "Bearer " + s.key},
-                s.key,
-            )
-        )
+        c = [{"image": "data:image/jpeg;base64," + base64.b64encode(jpg(r, 2048)).decode()} for r in refs[:3]]
+        body = {
+            "model": s.model,
+            "input": {"messages": [{"role": "user", "content": c + [{"text": prompt}]}]},
+            "parameters": {"n": 1, "size": "%d*%d" % s.size, "prompt_extend": False, "watermark": False},
+        }
+        if not s.looked:  # nothing large is sent before the service has said that it takes the key
+            good, said = s.look()
+            if not good:
+                raise PaintError(said)
+            s.looked = True
+        r = json.loads(s.post(s.host, body))
         try:
             u = next(x["image"] for x in r["output"]["choices"][0]["message"]["content"] if "image" in x)
         except (KeyError, IndexError, StopIteration, TypeError):

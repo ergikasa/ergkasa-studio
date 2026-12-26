@@ -1,6 +1,6 @@
 """A story, or a picture the user uploads -> characters that move. Nobody asks for a drawing, looks at it or measures it in between.
 
-    pnpm character:create check                                 is everything here? asks for no picture
+    pnpm character:create check                                 is everything here, does the service take the key? no picture
     pnpm character:create example                               one person of the example story
     pnpm character:create story STORY.txt CAST.json             everybody in a cast (--only NAME for one)
     pnpm character:create upload PICTURE.png NAME man|woman     the user's own main character
@@ -57,11 +57,11 @@ class Files:  # stands in for the image model: the pictures of a folder, one for
     model = "files"
 
     def __init__(s, folder):
-        s.folder, s.n, s.used, s.units = folder, {}, 0, 0
+        s.folder, s.n, s.back, s.units = folder, {}, 0, 0
 
     def paint(s, kind, prompt, refs):
         s.n[kind] = s.n.get(kind, 0) + 1
-        s.used += 1
+        s.back += 1
         s.units += 1 + len(refs)
         im = cv2.imread(f"{s.folder}/{kind}_{s.n[kind]}.png", cv2.IMREAD_COLOR)
         if im is None:
@@ -220,7 +220,7 @@ def character(painter, name, build, who, own, out, only_sheets=False, given=None
 
 
 def ready(paint):
-    """says what is here and what is missing; asks no service for anything"""
+    """says what is here and what is missing; the image service is asked whether it takes the key, not for a picture"""
     ok = True
 
     def line(good, what, fix=""):
@@ -240,6 +240,8 @@ def ready(paint):
     try:
         p = W.WHO[paint](0, None)
         line(True, f"key for {paint} (not shown), model {p.model}")
+        good, said = p.look()
+        line(good, f"{paint} {said}" if good else paint, said)
     except W.PaintError as e:
         line(False, f"key for {paint}", f"{e}")
     return ok
@@ -316,7 +318,7 @@ def main():
             break
     print(f"finished: {', '.join(done) or 'nobody'}" + (f" | not finished: {', '.join(failed)}" if failed else ""))
     if painter:
-        print(f"{painter.used} pictures asked for from {painter.model}, {painter.units} counting the references")
+        print(f"{painter.back} pictures came back from {painter.model}, {painter.units} counting the references")
         print(f"every picture that came back is kept in {out}/_pictures")
     return 1 if failed else 0
 

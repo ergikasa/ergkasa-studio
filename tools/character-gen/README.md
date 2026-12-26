@@ -21,16 +21,17 @@ pnpm character:create example     # Dritani, nga historia e shembullit
 
 Rezultati: `storage/characters/dritan/`. Dosja `storage/` nuk hyn në Git.
 
-| Komanda                                         | Çfarë bën                                                          |
-| ----------------------------------------------- | ------------------------------------------------------------------ |
-| `check`                                         | Kontrollon Python, Node, FFmpeg dhe çelësin, pa kërkuar figura     |
-| `example`                                       | Një person nga historia e shembullit (`--only Lea` për një tjetër) |
-| `story HISTORIA.txt PERSONAZHET.json`           | Personazhet e një historie                                         |
-| `upload FIGURA.png EMRI man\|woman`             | Karakteri kryesor nga figura e përdoruesit                         |
-| `sheets PJESET.png FYTYRAT.png EMRI man\|woman` | Nga dy fleta që ekzistojnë, pa asnjë shërbim                       |
+| Komanda                                         | Çfarë bën                                                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `check`                                         | Kontrollon Python, Node, FFmpeg dhe nëse shërbimi e pranon çelësin, pa kërkuar figura |
+| `example`                                       | Një person nga historia e shembullit (`--only Lea` për një tjetër)                    |
+| `story HISTORIA.txt PERSONAZHET.json`           | Personazhet e një historie                                                            |
+| `upload FIGURA.png EMRI man\|woman`             | Karakteri kryesor nga figura e përdoruesit                                            |
+| `sheets PJESET.png FYTYRAT.png EMRI man\|woman` | Nga dy fleta që ekzistojnë, pa asnjë shërbim                                          |
 
 - `--budget N`: më së shumti sa figura lejohet të kërkojë (4 nëse nuk thuhet).
 - `--model ID`: një model tjetër i të njëjtit shërbim, p.sh. `qwen-image-2.1-turbo`.
+- `QWEN_WORKSPACE_ID` ka formën `llm-...`; mund të vihet edhe e gjithë "API Host" nga konsola.
 - `--paint cloudflare`: Cloudflare Workers AI (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`).
 - Çdo figurë që kthehet ruhet te `storage/characters/_pictures/`.
 
