@@ -1,0 +1,16 @@
+{
+  "name": "take_from_pocket",
+  "says": "fut dorën në xhep, kërkon pak dhe e nxjerr sendin para syve",
+  "poses": [
+    { "t": 0.45, "lead": { "at": "pocket", "side": 0.05, "up": 0.24, "off": 0.1, "elbow": 24 }, "nod": 10, "lean": 2 },
+    { "t": 0.8, "lead": { "at": "pocket", "elbow": 18 }, "nod": 14, "lean": 4, "shoulders": -0.2 },
+    { "t": 1.0, "lead": { "at": "pocket", "side": -0.012, "up": 0.035, "elbow": 20 }, "nod": 13, "lean": 4 },
+    { "t": 1.2, "lead": { "at": "pocket", "side": 0.008, "up": -0.005, "elbow": 16 }, "nod": 9, "lean": 3 },
+    { "t": 1.62, "lead": { "at": "pocket", "side": 0.12, "up": 0.38, "off": 0.12, "elbow": 26 }, "nod": 4, "lean": 1, "shoulders": 0.2 },
+    { "t": 2.15, "lead": { "reach": [0.58, -0.04, 0.25], "elbow": 22 }, "hand": "open", "nod": -2, "lean": -2, "shoulders": 0.1 }
+  ],
+  "glance": [{ "t": 0.35, "sec": 0.85, "to": -1 }],
+  "back": 0.5,
+  "sitting": false,
+  "approved": true
+}

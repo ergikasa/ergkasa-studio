@@ -1,0 +1,69 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { MotionEngine, SPOTS, flow, makeMove, readMove, type Body, type Goal, type Move, type MotionFrame, type Script } from "../src/index.ts";
+
+const lib = JSON.parse(readFileSync(new URL("../library/gaits.json", import.meta.url), "utf8")); const D = Math.PI / 180;
+const ARTA: Body = { thigh: 0.4628, shin: 0.5372, arm: { shoulder: [-0.0404, 0.5771], upper: 0.2986, fore: 0.2719, grip: [0.0319, -0.1256] }, mouth: [0.154, 0.834], head_views: [0, 45, 90, 135], body_views: [0, 45, 68], front: { shoulder: [0.182, 0.657], upper: 0.292, fore: 0.317, hand: 0.13, mouth: 0.86, yaw: 22, away: 7 }, sole: [[-0.0743, -0.1272], [0.1554, -0.1272], [0.2522, -0.1216]] };
+const MAN: Body = { thigh: 0.4948, shin: 0.5052, arm: { shoulder: [-0.0367, 0.5664], upper: 0.2961, fore: 0.3351, grip: [0.0347, -0.1369] }, mouth: [0.189, 0.79], head_views: [0, 45, 90, 135], sole: [[-0.0812, -0.0989], [0.1698, -0.1042], [0.2458, -0.075]] };
+const BODIES = { arta: ARTA, man: MAN }; const dir = new URL("../library/moves/", import.meta.url); const MOVES = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => [f, JSON.parse(readFileSync(new URL(f, dir), "utf8")) as Move] as const);
+const film = (m: Move, b: Body, s?: Script, facing: "left" | "right" = "right"): { frames: MotionFrame[]; ok: boolean; report: Array<{ code?: string; message?: string }> } => { const e = new MotionEngine(b, lib, 7); e.learn(m); return e.perform(s ?? [{ do: "idle", sec: 0.5 }, { do: "play", move: m.name }, { do: "idle", sec: 0.5 }], 0, facing); };
+const code = (f: () => unknown): string => { try { f(); return "none"; } catch (e) { return (e as { code: string }).code; } }; const said = (f: () => unknown): string => { try { f(); return ""; } catch (e) { return (e as Error).message; } };
+const M = (poses: Move["poses"], o: Partial<Move> = {}): Move => ({ name: "trial", poses, ...o });
+/** The hand from the asked angles, seen from the side, from the hip of an upright body. */
+const sideHand = (v: number[], b: Body): [number, number] => { const a = b.arm!, c = v[1]! * D, k = Math.hypot(Math.cos(c), Math.sin(c) * Math.cos(v[3]! * D)), u = v[0]! * D, e = u + Math.atan2(Math.sin(c) * Math.cos(v[3]! * D), Math.cos(c)), w = e + v[2]! * D; return [a.shoulder[0] + a.upper * Math.sin(u) + k * a.fore * Math.sin(e) + a.grip[0] * Math.cos(w) - a.grip[1] * Math.sin(w), a.shoulder[1] - a.upper * Math.cos(u) - k * a.fore * Math.cos(e) + a.grip[0] * Math.sin(w) + a.grip[1] * Math.cos(w)]; };
+/** The hand in the picture when the body is turned to the viewer: the same turning as the drawing uses. [right, up] */
+const openHand = (v: number[], near: boolean, b: Body): [number, number] => {
+  const f = b.front!; const [a, e, w, t, o] = [v[0]!, v[1]!, v[2]!, v[3]!, v[4]! + f.away!].map((q) => q * D) as [number, number, number, number, number]; const d = [Math.sin(a) * Math.cos(o), Math.sin(o), Math.cos(a) * Math.cos(o)], p = [Math.cos(a), 0, -Math.sin(a)], m = [Math.sin(a) * Math.sin(o), -Math.cos(o), Math.cos(a) * Math.sin(o)];
+  const n = d.map((_, i) => Math.cos(t) * p[i]! + Math.sin(t) * m[i]!), fo = d.map((q, i) => Math.cos(e) * q + Math.sin(e) * n[i]!), q = d.map((k, i) => -Math.sin(e) * k + Math.cos(e) * n[i]!), h = fo.map((k, i) => Math.cos(w) * k + Math.sin(w) * q[i]!);
+  const x = (k: number[]): number => Math.sin(f.yaw * D) * k[0]! - (near ? 1 : -1) * Math.cos(f.yaw * D) * k[1]!; return [(near ? -1 : 1) * f.shoulder[0] + f.upper * x(d) + f.fore * x(fo) + f.hand * x(h), f.shoulder[1] - f.upper * d[2]! - f.fore * fo[2]! - f.hand * h[2]!];
+};
+
+describe("every move in the library, on every body", () => {
+  it("there are some", () => { expect(MOVES.length).toBeGreaterThan(2); });
+  for (const [file, m] of MOVES) for (const [bn, b] of Object.entries(BODIES)) for (const facing of ["left", "right"] as const) for (const front of b.front ? [false, true] : [false])
+    it(`${file} / ${bn} / ${facing}${front ? " / to the viewer" : ""}`, () => {
+      expect(file).toBe(`${m.name}.json`); const s: Script = [...(front ? [{ do: "face_viewer" }] as Goal[] : []), { do: "idle", sec: 0.5 }, { do: "play", move: m.name }, { do: "idle", sec: 1 }]; const r = film(m, b, s, facing); expect(r.ok, JSON.stringify(r.report)).toBe(true); const f = r.frames; const x0 = f[40]!.sole;
+      for (let i = 2; i < f.length; i++) for (const [c, v] of Object.entries(f[i]!.channels)) { expect(Number.isFinite(v), c).toBe(true); if (!/arm|wrist|spine|head/.test(c) || /yaw/.test(c)) continue; const p = f[i - 1]!.channels[c] ?? 0, q = f[i - 2]!.channels[c] ?? 0; expect(Math.abs(v - p), `${c} jumps at ${f[i]!.t.toFixed(2)}`).toBeLessThan(c.includes("twist") ? 24 : 15); expect(Math.abs(v - 2 * p + q), `${c} jerks at ${f[i]!.t.toFixed(2)}`).toBeLessThan(7); }
+      const low = m.poses.some((p) => p.kneel); // whoever kneels keeps the front foot, the other one steps back and comes home
+      for (const k of ["l", "r"] as const) { if (low && k === (facing === "right" ? "l" : "r")) { expect(Math.abs(f.at(-1)!.sole[k][0] - x0[k][0]), "the foot comes home").toBeLessThan(0.03); for (const q of f) expect(q.sole[k][1]).toBeGreaterThan(-0.004); continue; } for (const q of f.slice(40)) { expect(Math.abs(q.sole[k][0] - x0[k][0]), "a foot moves").toBeLessThan(0.03); expect(q.sole[k][1]).toBeGreaterThan(-0.004); } }
+      const e = f.at(-1)!.channels; for (const k of ["l", "r"]) { expect(Math.abs(e[`arm_${k}_upper`]!), "arm home").toBeLessThan(12); expect(e[`arm_${k}_lower`]!).toBeLessThan(25); }
+    });
+});
+
+describe("the hand is where the pose says", () => {
+  it("from the side: every spot, every body, within a finger's width", () => { for (const [n, b] of Object.entries(BODIES)) for (const at of SPOTS.filter((q) => !["knee", "shoe", "floor"].includes(q))) { const m = makeMove(M([{ t: 0.8, lead: { at, ...(at === "pocket" ? { up: 0.25 } : {}) } }]), b); const h = sideHand(m.ask(0.8).lead!, b), y = { forehead: 0.2, eyes: 0.1, mouth: 0, chin: -0.09, ear: 0.05, head: 0.27, shoulder: b.arm!.shoulder[1] - 0.02 - b.mouth![1], chest: b.arm!.shoulder[1] * 0.8 - b.mouth![1], belly: b.arm!.shoulder[1] * 0.45 - b.mouth![1], hip: 0.13 - b.mouth![1], pocket: 0.28 - b.mouth![1] }[at]; expect(Math.abs(h[1] - b.mouth![1] - y), `${n} ${at}`).toBeLessThan(0.02); if (at === "forehead") expect(Math.abs(h[0] - b.mouth![0]), n).toBeLessThan(0.03); } });
+  it("turned to the viewer: both hands, every spot, and in the air", () => {
+    const f = ARTA.front!; const Y: Record<string, [number, number]> = { forehead: [0, f.mouth + 0.165], eyes: [0, f.mouth + 0.095], mouth: [0, f.mouth], hip: [0.17, 0.13], ear: [0.12, f.mouth + 0.05], shoulder: [-0.162, 0.657] };
+    for (const [at, p] of Object.entries(Y)) for (const side of at === "hip" ? [0] : [-0.06, 0, 0.06]) for (const elbow of [0, 35, 80]) { const q = { at: at as "hip", side, elbow }; const a = makeMove(M([{ t: 1.5, lead: q, other: q }]), ARTA).ask(1.5); for (const near of [true, false]) { const h = openHand(a.open![near ? 0 : 1]!, near, ARTA); expect(h[0], `${at} ${side} ${elbow} ${near} x`).toBeCloseTo((near ? -1 : 1) * (p[0] + side), 1.7); expect(h[1], `${at} y`).toBeCloseTo(p[1], 1.7); } }
+    const R = f.upper + f.fore + f.hand; const a = makeMove(M([{ t: 1.5, lead: { reach: [0.2, 0.7, 0.4] } }]), ARTA).ask(1.5); const h = openHand(a.open![0]!, true, ARTA); expect(h[0]).toBeCloseTo(-f.shoulder[0] - 0.4 * R, 2); expect(h[1]).toBeCloseTo(f.shoulder[1] + 0.7 * R, 2);
+  });
+  it("a hand that slides along the forehead stays on it all the way", () => { const m = makeMove(M([{ t: 0.8, lead: { at: "forehead", side: 0.09 } }, { t: 1.8, lead: { at: "forehead", side: -0.09 } }]), ARTA); let last = -9; for (let t = 0.8; t <= m.sec - m.out + 1e-9; t += 0.02) { const h = openHand(m.ask(t).open![0]!, true, ARTA); expect(Math.abs(h[1] - ARTA.front!.mouth - 0.165), t.toFixed(2)).toBeLessThan(0.02); expect(h[0]).toBeGreaterThan(last - 0.002); last = h[0]; } expect(last).toBeCloseTo(0.09, 1.7); });
+});
+
+describe("what is put right, and what is refused", () => {
+  it("a movement faster than a person gets more time, and says so", () => { const m = makeMove(M([{ t: 0.15, lead: { reach: [0.1, -0.9, 0] } }, { t: 0.25, lead: { reach: [0.2, 0.9, 0] } }, { t: 0.35, lead: { reach: [0.9, 0, 0] } }]), ARTA); expect(m.repairs.join()).toContain("speed"); expect(m.sec - m.out).toBeGreaterThan(0.6); expect(m.fastest["lead arm"]!).toBeLessThan(640); });
+  it("a body that leans too far moves its hips against it", () => { const m = makeMove(M([{ t: 1.2, lean: 55, lead: { reach: [0.9, 0.1, 0] }, other: { reach: [0.9, 0.1, 0] } }]), ARTA); expect(m.repairs.join()).toContain("balance"); expect(m.ask(1.2).sway).toBeLessThan(-0.02); expect(makeMove(M([{ t: 1, lean: 5 }]), ARTA).repairs).toEqual([]); });
+  it("a place no arm can reach is refused with the pose that asks for it", () => { const m = M([{ t: 0.5, nod: 3 }, { t: 1.2, lead: { reach: [1, 1, 0] } }]); expect(code(() => makeMove(m, ARTA))).toBe("OUT_OF_REACH"); expect(said(() => makeMove(m, ARTA))).toContain("pose 2"); expect(code(() => makeMove(M([{ t: 1, lead: { reach: [-1, 0.1, 0] } }]), ARTA))).toBe("OUT_OF_REACH"); });
+  it("data that is not a move is refused at the first thing that is wrong", () => {
+    for (const [bad, word] of [[null, "name"], [{ name: "x y", poses: [{ t: 1 }] }, "name"], [M([]), "poses"], [M([{ t: 1 }, { t: 1 }]), "pose 2"], [M([{ t: 1, lean: 200 }]), "lean"], [M([{ t: NaN }]), "t"], [M([{ t: 1, lead: { at: "ankle" } } as never]), "lead.at"], [M([{ t: 1, wings: 3 } as never]), "wings"], [M([{ t: 1, lead: { at: "chin", reach: [0, 0, 0] } } as never]), "either"], [M([{ t: 1, hand: "claw" } as never]), "hand"], [M([{ t: 1 }], { back: -1 }), "back"]] as Array<[unknown, string]>) { expect(code(() => readMove(bad)), word).toBe("BAD_VALUE"); expect(said(() => readMove(bad))).toContain(word); }
+    const { arm: _, ...bare } = ARTA; expect(code(() => makeMove(M([{ t: 1 }]), bare))).toBe("NEEDS_ARMS");
+  });
+  it("a move that was not learnt is not played", () => { const r = new MotionEngine(ARTA, lib).perform([{ do: "idle", sec: 1 }, { do: "play", move: "wipe_forehead" }]); expect(r.ok).toBe(false); expect(r.frames).toEqual([]); expect(r.report[1]!.code).toBe("UNKNOWN"); });
+  it("not sitting unless it says so", () => { const sit: Goal = { do: "sit", x: 0, height: 0.65, facing: "right", sec: 0.5 }; const [far, wipe] = ["look_far", "wipe_forehead"].map((n) => MOVES.find(([, m]) => m.name === n)![1]); expect(film(far!, ARTA, [sit, { do: "play", move: "look_far" }]).report[1]!.code).toBe("NOT_OVER"); expect(film(wipe!, ARTA, [sit, { do: "play", move: "wipe_forehead" }]).ok).toBe(true); });
+});
+
+describe("a new move behaves like the old ones", () => {
+  const wipe = MOVES.find(([, m]) => m.name === "wipe_forehead")![1];
+  it("lies over a walk, follows and is followed by anything, and can be cut", () => { const r = film(wipe, ARTA, [{ do: "go", x: 5, gait: "walk", with: { do: "play", move: "wipe_forehead", after: 0.8 } }, { do: "wave" }, { do: "play", move: "wipe_forehead", cut: 0.9 }, { do: "clap" }, { do: "face_viewer" }, { do: "play", move: "wipe_forehead" }, { do: "go", x: 0 }]); expect(r.report.map((o) => (o as { status: string }).status)).toEqual(["done", "done", "done", "cut", "done", "done", "done", "done"]); for (let i = 1; i < r.frames.length; i++) for (const c of ["arm_l_upper", "arm_r_upper", "arm_l_lower", "arm_r_lower", "spine_bend"]) { if (Math.sign(r.frames[i]!.channels.body_yaw!) !== Math.sign(r.frames[i - 1]!.channels.body_yaw!)) continue; expect(Math.abs(r.frames[i]!.channels[c]! - r.frames[i - 1]!.channels[c]!), `${c}@${r.frames[i]!.t.toFixed(2)}`).toBeLessThan(22); } });
+  it("the same request gives the same film", () => { expect(film(wipe, ARTA).frames).toEqual(film(wipe, ARTA).frames); });
+  it("repeats a part of itself", () => { const knock = M([{ t: 0.6, lead: { reach: [0.6, 0.1, 0] } }, { t: 0.8, lead: { reach: [0.75, 0.12, 0] } }, { t: 1, lead: { reach: [0.6, 0.1, 0] } }], { again: { from: 0, to: 2, times: 2 } }); const m = makeMove(knock, ARTA); let n = 0; const v = Array.from({ length: 200 }, (_, i) => m.ask(0.6 + (i / 199) * (m.sec - m.out - 0.6)).lead![1]!); for (let i = 1; i < 199; i++) if (v[i]! < v[i - 1]! && v[i]! <= v[i + 1]!) n++; expect(n).toBe(3); });
+  it("the curve holds where two poses are equal and never overshoots", () => { const f = flow([0, 1, 2, 3], [0, 10, 10, 4]); for (let t = 1; t <= 2; t += 0.1) expect(f(t)).toBeCloseTo(10, 9); for (let t = 0; t <= 3; t += 0.01) { expect(f(t)).toBeLessThanOrEqual(10 + 1e-9); expect(f(t)).toBeGreaterThanOrEqual(-1e-9); } });
+});
+
+describe("turned to the viewer", () => {
+  it("the face looks at them through every gesture, and turns only when a gesture leads it away", () => {
+    const wipe = MOVES.find(([, m]) => m.name === "wipe_forehead")![1]; for (const facing of ["right", "left"] as const) { const r = film(wipe, ARTA, [{ do: "face_viewer" }, { do: "idle", sec: 0.6 }, { do: "play", move: "wipe_forehead" }, { do: "wave" }, { do: "talk", sec: 2 }, { do: "look_side" }, { do: "idle", sec: 0.8 }], facing); expect(r.ok).toBe(true);
+      const face = (q: MotionFrame): number => Math.abs(q.channels.body_yaw! + q.channels.head_yaw!); const side = (r.report as unknown as Array<{ from: number; to: number }>)[5]!; for (const q of r.frames) if (q.t > 0.5 && q.t < side.from) expect(face(q), q.t.toFixed(2)).toBeLessThan(2); expect(Math.max(...r.frames.filter((q) => q.t > side.from && q.t < side.to).map(face))).toBeGreaterThan(15); expect(face(r.frames.at(-1)!)).toBeLessThan(2);
+      for (let i = 1; i < r.frames.length; i++) if (r.frames[i]!.t > 0.5) expect(Math.abs(face(r.frames[i]!) - face(r.frames[i - 1]!))).toBeLessThan(6); }
+  });
+});

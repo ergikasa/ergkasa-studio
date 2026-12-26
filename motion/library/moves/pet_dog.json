@@ -1,0 +1,138 @@
+{
+  "name": "pet_dog",
+  "says": "Arta përkëdhel një qen",
+  "calls": {
+    "en": [
+      "pets the dog"
+    ],
+    "sq": [
+      "përkëdhel qenin"
+    ]
+  },
+  "poses": [
+    {
+      "t": 0.5,
+      "lean": 5,
+      "nod": 18
+    },
+    {
+      "t": 1.65,
+      "lead": {
+        "reach": [
+          0.917,
+          0.042,
+          0
+        ]
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "lean": 32,
+      "nod": 14,
+      "kneel": 1
+    },
+    {
+      "t": 2.05,
+      "lead": {
+        "reach": [
+          0.951,
+          0.222,
+          0
+        ],
+        "wrist": -14
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "lean": 36,
+      "nod": 13,
+      "tilt": 4,
+      "kneel": 1
+    },
+    {
+      "t": 2.5,
+      "lead": {
+        "reach": [
+          0.792,
+          -0.082,
+          0
+        ],
+        "wrist": -6
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "lean": 33,
+      "nod": 15,
+      "tilt": 6,
+      "kneel": 1
+    },
+    {
+      "t": 2.75,
+      "lead": {
+        "reach": [
+          0.781,
+          0.129,
+          0
+        ]
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "lean": 34,
+      "nod": 14,
+      "tilt": 5,
+      "kneel": 1
+    },
+    {
+      "t": 3,
+      "lead": {
+        "reach": [
+          0.951,
+          0.222,
+          0
+        ],
+        "wrist": -14
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "lean": 36,
+      "nod": 13,
+      "tilt": 4,
+      "kneel": 1
+    },
+    {
+      "t": 3.6,
+      "lead": {
+        "at": "knee",
+        "up": 0.02
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "lean": 12,
+      "nod": 2,
+      "kneel": 1
+    }
+  ],
+  "again": {
+    "from": 2,
+    "to": 5,
+    "times": 2
+  },
+  "back": 1.4,
+  "approved": true
+}

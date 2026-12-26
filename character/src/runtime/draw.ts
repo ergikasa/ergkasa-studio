@@ -28,8 +28,31 @@ export interface Placement {
   scale: number;
 }
 
-/** Screen pixels each triangle is grown by around its centroid, against anti-aliasing cracks between triangles. */
+/** Screen pixels each edge of a triangle is moved outwards by, against anti-aliasing cracks between triangles. */
 export const TRIANGLE_GROW_PX = 0.6;
+
+type Pt = readonly [number, number];
+/**
+ * The triangle with every edge moved outwards by `grow`. (Moving the corners away from the centroid covers a long
+ * edge by far less than a short one: a third of a pixel shows as a light line between two triangles.) A corner of a
+ * sliver goes at most four times as far as its edges.
+ */
+export function grownTriangle(a: Pt, b: Pt, c: Pt, grow: number): [Pt, Pt, Pt] {
+  const turn = Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) || 1;
+  const normal = (p: Pt, q: Pt): Pt => {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+    return [((q[1] - p[1]) / l) * turn, (-(q[0] - p[0]) / l) * turn];
+  };
+  const corner = (p: Pt, before: Pt, after: Pt): Pt => {
+    const d = Math.max(1 + before[0] * after[0] + before[1] * after[1], 0.125);
+    const k = grow / d;
+    return [p[0] + (before[0] + after[0]) * k, p[1] + (before[1] + after[1]) * k];
+  };
+  const ab = normal(a, b);
+  const bc = normal(b, c);
+  const ca = normal(c, a);
+  return [corner(a, ca, ab), corner(b, ab, bc), corner(c, bc, ca)];
+}
 
 const pt = (p: Float64Array, i: number): [number, number] => [p[i * 2] as number, p[i * 2 + 1] as number];
 
@@ -138,18 +161,11 @@ function drawTexture(
     const F = a[1] - B * ua[0] * k - D * ua[1] * k;
     pattern.setTransform({ a: A, b: B, c: C, d: D, e: E, f: F });
     ctx.fillStyle = pattern;
-    const mx = (a[0] + b[0] + cc[0]) / 3;
-    const my = (a[1] + b[1] + cc[1]) / 3;
-    const g = (q: [number, number]): [number, number] => {
-      const vx = q[0] - mx;
-      const vy = q[1] - my;
-      const l = Math.hypot(vx, vy) || 1;
-      return [q[0] + (vx / l) * grow, q[1] + (vy / l) * grow];
-    };
+    const [ga, gb, gc] = grownTriangle(a, b, cc, grow);
     ctx.beginPath();
-    ctx.moveTo(...g(a));
-    ctx.lineTo(...g(b));
-    ctx.lineTo(...g(cc));
+    ctx.moveTo(...ga);
+    ctx.lineTo(...gb);
+    ctx.lineTo(...gc);
     ctx.closePath();
     ctx.fill();
   }

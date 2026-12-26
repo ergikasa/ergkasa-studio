@@ -155,6 +155,30 @@ describe("the capability self-check", () => {
     expect(selfCheck(c).map((f) => f.code)).toEqual(["CAP_NO_EFFECT"]);
   });
 
+  it("accepts a channel that does something in one view only, and says so when it is in none", async () => {
+    const add = (part: string) =>
+      loadEdited((s) => {
+        s.manifest.controls.push({
+          channel: "x_only",
+          range: [0, 1],
+          rest: 0,
+          drives: [{ kind: "opacity", part, from: 1, to: 0 }],
+        });
+        s.manifest.capabilities.channels.push("x_only");
+      });
+    expect(selfCheck(await add("nose_q3"))).toEqual([]); // not drawn at rest, where the front view is
+    const hidden = await loadEdited((s) => {
+      s.manifest.controls.push({
+        channel: "x_only",
+        range: [0, 1],
+        rest: 0,
+        drives: [{ kind: "opacity", part: "nose_q3", from: 3, to: 2 }],
+      });
+      s.manifest.capabilities.channels.push("x_only");
+    });
+    expect(selfCheck(hidden).map((f) => f.code)).toEqual(["CAP_NO_EFFECT"]);
+  });
+
   it("the test character declares no capability it has not proved", async () => {
     const c = await loadEdited(() => undefined);
     const cap = c.manifest.capabilities;

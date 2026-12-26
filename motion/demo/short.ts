@@ -1,0 +1,4 @@
+// node motion/demo/short.ts text.txt plan.json body.json [seed]
+import { readFileSync, writeFileSync } from "node:fs"; import { planShort, readShort } from "../src/index.ts";
+const [src, out, body, seed] = process.argv.slice(2); const J = (f: string) => JSON.parse(readFileSync(f, "utf8")); const s = readShort(readFileSync(src!, "utf8")); const p = planShort(s, J(body!).body, J(new URL("../library/gaits.json", import.meta.url).pathname), Number(seed ?? 1));
+writeFileSync(out!, JSON.stringify(p)); console.log(`${p.sec.toFixed(1)} s, ${s.lang}`); s.lines.forEach((l, i) => console.log(p.starts[i]!.toFixed(1), l.mood, "→", p.acts[i], p.shots.filter((q) => q.line === i).map((q) => q.size).join("+"), "|", p.captions.filter((c) => c.from >= p.starts[i]! - 0.01 && c.from < (p.starts[i + 1] ?? 99) - 0.01).map((c) => `${c.rows.join(" / ")} (${(c.to - c.from).toFixed(1)})`).join("  ")));

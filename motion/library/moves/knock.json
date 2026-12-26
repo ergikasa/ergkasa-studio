@@ -1,0 +1,86 @@
+{
+  "name": "knock",
+  "says": "Arta troket në derë",
+  "calls": {
+    "en": [
+      "knocks"
+    ],
+    "sq": [
+      "troket"
+    ]
+  },
+  "poses": [
+    {
+      "t": 0.5,
+      "lead": {
+        "reach": [
+          0.573,
+          0.15,
+          0
+        ]
+      },
+      "hand": "fist",
+      "lean": 3,
+      "nod": 2
+    },
+    {
+      "t": 0.64,
+      "lead": {
+        "reach": [
+          0.706,
+          0.192,
+          0
+        ]
+      },
+      "hand": "fist",
+      "lean": 5,
+      "nod": 2
+    },
+    {
+      "t": 0.8,
+      "lead": {
+        "reach": [
+          0.573,
+          0.15,
+          0
+        ]
+      },
+      "hand": "fist",
+      "lean": 3,
+      "nod": 2
+    },
+    {
+      "t": 1.35,
+      "lead": {
+        "at": "ear",
+        "side": 0.02,
+        "up": 0.01,
+        "off": -0.045
+      },
+      "hand": "open",
+      "lean": 12,
+      "nod": 4,
+      "tilt": 8
+    },
+    {
+      "t": 2.1,
+      "lead": {
+        "at": "ear",
+        "side": 0.02,
+        "up": 0.01,
+        "off": -0.045
+      },
+      "hand": "open",
+      "lean": 12,
+      "nod": 5,
+      "tilt": 8
+    }
+  ],
+  "again": {
+    "from": 0,
+    "to": 2,
+    "times": 2
+  },
+  "back": 0.6,
+  "approved": true
+}

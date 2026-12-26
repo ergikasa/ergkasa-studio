@@ -1,0 +1,17 @@
+import { readFileSync, writeFileSync } from "node:fs"; import { HANDOVER, MotionEngine, visemesOf, withFace, type FaceScript, type Script } from "../src/index.ts";
+const [Pa, Pb] = process.argv.slice(2).map(Number) as [number, number]; const J = (f: string) => JSON.parse(readFileSync(f, "utf8")); const lib = JSON.parse(readFileSync(new URL("../library/gaits.json", import.meta.url), "utf8")); const A = J("arta_body.json").body, B = J("burri_body.json").body;
+const GLASS = 610, MAN = 1330, H = 1.24 * Pa, GRIP = 0.058 * Pa; // pixels of the scene; each engine gets them in its own legs
+const ea = new MotionEngine(A, lib, 7), eb = new MotionEngine(B, lib, 21); const hx = MAN - (eb.stoop(H / Pb, GRIP / Pb, HANDOVER).ahead - 0.03) * Pb;
+const sa = (at: number): Script => [{ do: "idle", sec: 1.5 }, { do: "look", pitch: 15, sec: 0.9 }, { do: "pick_up", id: "glass" }, { do: "idle", sec: 0.15 }, { do: "give", x: hx / Pa, y: H / Pa, at }, { do: "idle", sec: 0.4 }, { do: "look", pitch: -7, sec: 3.3 }];
+const ra = (at: number) => ea.run(sa(at), 0, "right", { glass: { x: GLASS / Pa, y: 0, grip: 0.058 } }); const t0 = ra(0).find((f) => f.skill === "give")!.t; const at = Math.round((t0 + 1.35) * 60) / 60; const fa = ra(at);
+const sb: Script = [{ do: "idle", sec: 0.45 }, { do: "point", x: GLASS / Pb, y: 0.12, sec: 2.2 }, { do: "idle", sec: 1.1 }, { do: "look", pitch: 13, sec: at - 1.15 - 3.75 }, { do: "receive", id: "glass", x: hx / Pb, y: H / Pb, at }, { do: "look", pitch: 12, sec: 0.7 }, { do: "look", pitch: 3, sec: 0.8 }, { do: "look", pitch: 13, sec: 0.32 }, { do: "look", pitch: 2, sec: 2.2 }];
+const fb = eb.run(sb, MAN / Pb, "left", { glass: { x: 0, y: 9, grip: GRIP / Pb } });
+const sum = (f: typeof fa) => { let l = ""; return f.filter((q) => q.skill !== l && ((l = q.skill), true)).map((q) => `${q.skill}@${q.t.toFixed(1)}`).join(" "); }; console.log("at", at.toFixed(2)); console.log("Arta ", sum(fa)); console.log("Burri", sum(fb));
+const ga = fa.findIndex((f, i) => i > 0 && fa[i - 1]!.props.glass!.held && !f.props.glass!.held), gb = fb.findIndex((f) => f.props.glass!.held); const p = fa[ga - 1]!.props.glass!, q = fb[gb]!.props.glass!; console.log("lets go", ga / 60, "takes", gb / 60, "px apart", Math.hypot(p.x * Pa - q.x * Pb, p.y * Pa - q.y * Pb).toFixed(2));
+// what each one says and feels, on the clock of the hand-over
+const line = (t: number, text: string, rate: number) => { const u = visemesOf(text, t, rate), e = u.at(-1)!; return { t, text, rate, end: e.t + e.sec }; };
+const ask = line(0.55, "Could you pass me that glass?", 1.05), give = line(at - 0.75, "Here you go!", 0.95), thank = line(at + 0.85, "Oh, thank you!", 0.95);
+const arta: FaceScript = { feel: [{ t: 1.5, is: "surprised", sec: 0.22 }, { t: 2.5, is: "happy", sec: 0.4 }, { t: 3.6, is: "neutral", sec: 0.5 }, { t: at - 1.5, is: "happy", sec: 0.4 }], say: [give] };
+const man: FaceScript = { feel: [{ t: ask.end + 0.1, is: "happy", sec: 0.4 }, { t: 4.4, is: "neutral", sec: 0.5 }, { t: at - 0.2, is: "surprised", sec: 0.22 }, { t: at + 0.7, is: "happy", sec: 0.4 }], say: [ask, thank] };
+const cap = (l: typeof ask) => [l.t, l.end, l.text]; for (const l of [ask, give, thank]) console.log(l.t.toFixed(2), l.end.toFixed(2), l.text);
+writeFileSync("ga.json", JSON.stringify({ frames: withFace(fa, arta, 5), say: [cap(ask), cap(give), cap(thank)] })); writeFileSync("gb.json", JSON.stringify({ frames: withFace(fb, man, 9), take: gb }));

@@ -1,0 +1,14 @@
+{
+  "name": "wipe_forehead",
+  "says": "fshin djersën nga balli",
+  "poses": [
+    { "t": 0.55, "lead": { "at": "forehead", "side": 0.09, "elbow": 60 }, "nod": 4, "lean": 2, "shoulders": 0.35 },
+    { "t": 1.15, "lead": { "at": "forehead", "side": -0.09, "up": 0.03, "elbow": 80 }, "nod": -3, "lean": -2, "tilt": 5, "shoulders": 0.4 },
+    { "t": 1.5, "lead": { "reach": [0.4, -0.35, 0.6], "wrist": 12 }, "hand": "open", "nod": 3, "lean": 3, "shoulders": -0.1 },
+    { "t": 1.95, "nod": 9, "lean": 5, "shoulders": -0.7, "crouch": 0.02 },
+    { "t": 2.5, "nod": 2, "lean": 1, "shoulders": -0.3 }
+  ],
+  "back": 0.6,
+  "sitting": true,
+  "approved": true
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@erkasa/motion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable motion skills. Emits erkasa.humanoid/1 channels; knows no character.",
+  "main": "src/index.ts",
+  "scripts": { "test": "vitest run", "demo": "node --experimental-strip-types demo/phase1.ts", "register": "node --experimental-strip-types tools/register.ts" }
+}

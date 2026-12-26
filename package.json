@@ -26,6 +26,7 @@
     "audio:mix": "pnpm --filter @erkasa/ai-worker audio:mix",
     "voices": "pnpm --filter @erkasa/ai-worker voices",
     "worker": "pnpm --filter @erkasa/ai-worker worker",
+    "character:create": "node tools/run-python.mjs tools/character-gen/create.py",
     "assets:validate": "node tools/run-python.mjs tools/asset-validate/validate.py",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm assets:validate",
     "bench": "node tools/run-python.mjs tools/benchmark/measure.py"

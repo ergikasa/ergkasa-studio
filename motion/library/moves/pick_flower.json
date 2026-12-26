@@ -1,0 +1,132 @@
+{
+  "name": "pick_flower",
+  "says": "Arta këput një lule nga toka dhe i merr erë",
+  "calls": {
+    "en": [
+      "picks a flower"
+    ],
+    "sq": [
+      "këput një lule"
+    ]
+  },
+  "poses": [
+    {
+      "t": 0.55,
+      "lean": 8,
+      "nod": 22
+    },
+    {
+      "t": 1.75,
+      "lead": {
+        "at": "floor",
+        "up": 0.17,
+        "off": -0.04
+      },
+      "lean": 68,
+      "nod": 12,
+      "kneel": 1
+    },
+    {
+      "t": 2.1,
+      "lead": {
+        "at": "floor",
+        "up": 0.06,
+        "off": -0.06
+      },
+      "other": {
+        "reach": [
+          0.532,
+          -0.142,
+          0
+        ]
+      },
+      "hand": "fist",
+      "lean": 73,
+      "nod": 12,
+      "kneel": 1
+    },
+    {
+      "t": 2.35,
+      "lead": {
+        "at": "floor",
+        "up": 0.06,
+        "off": -0.06
+      },
+      "other": {
+        "reach": [
+          0.532,
+          -0.142,
+          0
+        ]
+      },
+      "hand": "fist",
+      "lean": 73,
+      "nod": 12,
+      "kneel": 1
+    },
+    {
+      "t": 2.75,
+      "lead": {
+        "at": "floor",
+        "up": 0.22,
+        "off": -0.06
+      },
+      "hand": "fist",
+      "lean": 56,
+      "nod": 11,
+      "kneel": 1
+    },
+    {
+      "t": 3.5,
+      "lead": {
+        "at": "mouth",
+        "up": -0.02,
+        "off": 0.07
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "hand": "fist",
+      "lean": 12,
+      "nod": 8,
+      "kneel": 1
+    },
+    {
+      "t": 4.3,
+      "lead": {
+        "at": "mouth",
+        "off": 0.05
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "hand": "fist",
+      "lean": 6,
+      "nod": -6,
+      "shoulders": 0.5,
+      "kneel": 1
+    },
+    {
+      "t": 4.8,
+      "lead": {
+        "at": "chest",
+        "off": 0.08
+      },
+      "other": {
+        "at": "knee",
+        "up": 0.02,
+        "off": 0.04
+      },
+      "hand": "fist",
+      "lean": 8,
+      "nod": 2,
+      "kneel": 1
+    }
+  ],
+  "back": 1.4,
+  "approved": true
+}

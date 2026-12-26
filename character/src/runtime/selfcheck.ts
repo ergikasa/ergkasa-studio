@@ -1,6 +1,7 @@
 /**
  * The capability self-check: a package may declare only what it can do. Every declared channel must change the
- * character's geometry (a vertex, an opacity, an iris or the selected view) at one end of its range; every
+ * character's geometry (a vertex, an opacity, an iris or the selected view) at one end of its range, at rest or in
+ * one of the declared views (the channel of a sleeve seen from the front does nothing seen from the side); every
  * declared view must be selected at its centre; blink must close the eye opening; gaze must move the iris; every
  * declared outfit must add its garments and hide what it covers; every declared level of detail must be drawable.
  * Acting abilities (locomotion, interactions) cannot be proved here: validate.ts requires a passing report.
@@ -69,17 +70,32 @@ export function selfCheck(c: LoadedCharacter): Finding[] {
   const consumed = consumedChannels(c);
   const lod: Lod = cap.lod.includes("medium") ? "medium" : (cap.lod[0] as Lod);
   const base = evaluate(c, { channels: {}, lod });
-  const baseSig = signature(base);
+  // at rest, then each declared view at its centre: evaluated when a channel needs it
+  const poses: Array<{ channels: Record<string, number>; sig?: Map<string, number[]> }> = [
+    { channels: {}, sig: signature(base) },
+  ];
+  for (const group of Object.keys(cap.views)) {
+    const g = m.views[group as "head" | "body"];
+    if (g) for (const v of g.views) poses.push({ channels: { [g.yawChannel]: v.center.yaw } });
+  }
 
   for (const ch of cap.channels) {
     const spec = consumed.get(ch);
     if (!spec) continue; // reported by validate.ts
-    const effect = spec.range.some((v) => {
-      if (Math.abs(v - spec.rest) < 1e-9) return false;
-      return changed(baseSig, signature(evaluate(c, { channels: { [ch]: v }, lod })));
+    const effect = poses.some((pose) => {
+      if (ch in pose.channels) return false; // the channel that selects the view: tried at rest
+      const sig = (pose.sig ??= signature(evaluate(c, { channels: pose.channels, lod })));
+      return spec.range.some((v) => {
+        if (Math.abs(v - spec.rest) < 1e-9) return false;
+        return changed(sig, signature(evaluate(c, { channels: { ...pose.channels, [ch]: v }, lod })));
+      });
     });
     if (!effect)
-      fail("CAP_NO_EFFECT", `capabilities.channels.${ch}`, "neither end of its range changes the character");
+      fail(
+        "CAP_NO_EFFECT",
+        `capabilities.channels.${ch}`,
+        "neither end of its range changes the character, in any declared view",
+      );
   }
 
   for (const [group, ids] of Object.entries(cap.views)) {

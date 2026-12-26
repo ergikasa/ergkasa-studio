@@ -1,0 +1,13 @@
+{
+  "name": "stretch",
+  "says": "shtriqet pasi zgjohet",
+  "poses": [
+    { "t": 0.7, "lead": { "reach": [0.45, 0.15, 0.35] }, "other": { "reach": [0.5, 0.2, 0.35] }, "hand": "fist", "lean": 4, "nod": 6, "crouch": 0.05, "shoulders": 0.3 },
+    { "t": 1.6, "lead": { "reach": [0.1, 0.95, 0.22] }, "other": { "reach": [0.18, 0.93, 0.25] }, "hand": "fist", "lean": -10, "nod": -12, "shoulders": 0.9 },
+    { "t": 2.4, "lead": { "reach": [0.02, 0.97, 0.16] }, "other": { "reach": [0.1, 0.96, 0.2] }, "hand": "fist", "lean": -13, "nod": -15, "tilt": 5, "shoulders": 1 },
+    { "t": 3.0, "lead": { "reach": [0.25, 0.2, 0.75] }, "other": { "reach": [0.35, 0.15, 0.75] }, "hand": "open", "lean": -3, "nod": -3, "shoulders": 0.2 },
+    { "t": 3.6, "lean": 5, "nod": 8, "shoulders": -0.7, "crouch": 0.03 }
+  ],
+  "back": 0.7,
+  "approved": true
+}

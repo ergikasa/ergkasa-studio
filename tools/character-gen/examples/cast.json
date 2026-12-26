@@ -1,0 +1,37 @@
+{
+  "characters": [
+    {
+      "name": "Dritan",
+      "build": "man",
+      "age": 60,
+      "hair": "short white hair, balding on top",
+      "face": "a thick white moustache",
+      "top": "a light blue long-sleeved shirt",
+      "trousers": "dark grey trousers",
+      "shoes": "black leather shoes",
+      "part": "has lost the recipe"
+    },
+    {
+      "name": "Lea",
+      "build": "woman",
+      "age": 22,
+      "hair": "straight black hair in a chin-length bob",
+      "face": "round cheeks",
+      "top": "a pink short-sleeved t-shirt",
+      "trousers": "light blue jeans",
+      "shoes": "white sneakers",
+      "part": "searches with her phone"
+    },
+    {
+      "name": "Marku",
+      "build": "man",
+      "age": 35,
+      "hair": "curly dark brown hair",
+      "face": "clean-shaven",
+      "top": "a burgundy red hooded sweatshirt",
+      "trousers": "black trousers",
+      "shoes": "grey sneakers",
+      "part": "has it on his fridge"
+    }
+  ]
+}

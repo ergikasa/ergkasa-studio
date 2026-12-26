@@ -1,0 +1,149 @@
+{
+  "bare_arm": {
+    "wrist": [1357, 925],
+    "tip": 1152,
+    "hands": {
+      "sheet": "hands_a.png",
+      "coords_width": 2576,
+      "scale": 0.52,
+      "cut_y": 885,
+      "colour": [
+        [187, 216, 253],
+        [158, 196, 251]
+      ],
+      "shapes": {
+        "grip": {
+          "wrist": [1242, 930],
+          "x": [1100, 1450],
+          "ink": 1.4,
+          "join": 110,
+          "cut_y": 905
+        },
+        "fist": {
+          "wrist": [428, 965],
+          "x": [300, 640],
+          "ink": 1.4,
+          "join": 110,
+          "cut_y": 905
+        },
+        "point": {
+          "sheet": "hands_b.png",
+          "coords_width": 1536,
+          "scale": 0.54,
+          "wrist": [395, 540],
+          "offset": [-2, 0],
+          "cut_y": 933,
+          "x": [270, 500],
+          "colour": [
+            [
+              [142, 188, 248],
+              [158, 196, 251]
+            ]
+          ],
+          "mask": "outline",
+          "join": 110
+        },
+        "open": {
+          "sheet": "hands_b.png",
+          "coords_width": 1536,
+          "scale": 0.468,
+          "wrist": [1014, 530],
+          "offset": [-2, 0],
+          "cut_y": 930,
+          "x": [780, 1210],
+          "colour": [
+            [
+              [142, 188, 248],
+              [158, 196, 251]
+            ]
+          ],
+          "mask": "outline",
+          "join": 110
+        }
+      }
+    }
+  },
+  "long_sleeve": {
+    "wrist": [1345, 850],
+    "tip": 1049,
+    "hands": {
+      "mask": "outline",
+      "shapes": {
+        "grip": {
+          "sheet": "grip_sleeve.png",
+          "coords_width": 1024,
+          "scale": 0.43,
+          "wrist": [497, 835],
+          "offset": [-3, 0],
+          "cut_y": 812,
+          "x": [230, 720],
+          "colour": [
+            [
+              [143, 187, 247],
+              [144, 186, 234]
+            ],
+            [
+              [61, 78, 44],
+              [67, 85, 55]
+            ]
+          ]
+        },
+        "point": {
+          "sheet": "hands_b.png",
+          "coords_width": 1536,
+          "scale": 0.6,
+          "wrist": [395, 540],
+          "offset": [-1, -2],
+          "cut_y": 849,
+          "x": [270, 500],
+          "colour": [
+            [
+              [142, 188, 248],
+              [144, 186, 234]
+            ],
+            [
+              [64, 84, 44],
+              [67, 85, 55]
+            ]
+          ]
+        },
+        "open": {
+          "sheet": "hands_b.png",
+          "coords_width": 1536,
+          "scale": 0.52,
+          "wrist": [1014, 530],
+          "offset": [-1, -2],
+          "cut_y": 849,
+          "x": [780, 1210],
+          "colour": [
+            [
+              [142, 188, 248],
+              [144, 186, 234]
+            ],
+            [
+              [64, 84, 44],
+              [67, 85, 55]
+            ]
+          ]
+        },
+        "fist": {
+          "sheet": "hands_a.png",
+          "mask": "skin",
+          "coords_width": 2576,
+          "scale": 0.56,
+          "wrist": [428, 965],
+          "offset": [-1, 0],
+          "cut_y": 862,
+          "x": [300, 640],
+          "colour": [
+            [
+              [187, 216, 253],
+              [144, 186, 234]
+            ]
+          ],
+          "ink": 2.0
+        }
+      }
+    }
+  }
+}

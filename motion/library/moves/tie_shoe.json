@@ -1,0 +1,18 @@
+{
+  "name": "tie_shoe",
+  "says": "Arta lidh këpucët",
+  "calls": { "en": ["ties her shoe", "ties his shoe"], "sq": ["lidh këpucët", "lidh këpucën"] },
+  "poses": [
+    { "t": 0.55, "lean": 7, "nod": 22},
+    { "t": 1.75, "lead": {"at": "knee"}, "other": {"at": "knee", "up": 0.02, "off": 0.05}, "lean": 36, "nod": 16, "kneel": 1},
+    { "t": 2.2, "lead": {"at": "shoe", "up": 0.02, "off": -0.04}, "other": {"at": "shoe", "up": 0.05, "off": 0.05}, "hand": "fist", "lean": 68, "nod": 15, "kneel": 1},
+    { "t": 2.42, "lead": {"at": "shoe", "up": 0.07, "off": 0.04}, "other": {"at": "shoe", "up": 0.03, "off": -0.03}, "hand": "fist", "lean": 67, "nod": 14, "kneel": 1},
+    { "t": 2.64, "lead": {"at": "shoe", "up": 0.02, "off": -0.04}, "other": {"at": "shoe", "up": 0.05, "off": 0.05}, "hand": "fist", "lean": 68, "nod": 15, "kneel": 1},
+    { "t": 2.95, "lead": {"at": "shoe", "up": 0.13, "off": -0.1}, "other": {"at": "shoe", "up": 0.14, "off": 0.12}, "hand": "fist", "lean": 58, "nod": 12, "kneel": 1},
+    { "t": 3.2, "lead": {"at": "shoe", "up": 0.13, "off": -0.1}, "other": {"at": "shoe", "up": 0.14, "off": 0.12}, "hand": "fist", "lean": 58, "nod": 12, "kneel": 1},
+    { "t": 3.75, "lead": {"at": "knee"}, "other": {"at": "knee", "up": 0.02, "off": 0.05}, "lean": 14, "nod": -5, "kneel": 1}
+  ],
+  "again": {"from": 2, "to": 4, "times": 3},
+  "back": 1.4,
+  "approved": true
+}

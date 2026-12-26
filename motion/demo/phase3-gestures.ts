@@ -1,0 +1,22 @@
+import { readFileSync, writeFileSync } from "node:fs"; import { MotionEngine, withFace, type FaceScript, type Script } from "../src/index.ts";
+const [Pa, Pb] = process.argv.slice(2).map(Number) as [number, number]; const J = (f: string) => JSON.parse(readFileSync(f, "utf8")); const lib = JSON.parse(readFileSync(new URL("../library/gaits.json", import.meta.url), "utf8")); const A = J("arta_body.json").body, B = J("burri_body.json").body;
+type Part = { name: string; a: Script; b: Script; xa: number; xb: number; fa: FaceScript; fb: FaceScript };
+const H = 1.28 * Pa; const lab: Array<[number, number, string]> = []; const wait = (sec: number): Script[number] => ({ do: "idle", sec });
+// 1: the same skills on both characters
+const list: Array<[string, Script[number], number]> = [["Përshëndetje", { do: "wave" }, 2.3], ["Duartrokitje", { do: "clap" }, 2.2], ["Krahë kryq", { do: "cross_arms" }, 2.6], ["Ngritje supesh", { do: "shrug" }, 1.6], ["Gëzim", { do: "react", feeling: "happy" }, 2.1], ["Trishtim", { do: "react", feeling: "sad" }, 3], ["Habi", { do: "react", feeling: "surprised" }, 1.9], ["Zemërim", { do: "react", feeling: "angry" }, 2.3], ["Frikë", { do: "react", feeling: "afraid" }, 2.3]];
+const cat = (shift: number): Script => [wait(0.5 + shift), ...list.map(([, g]) => g), wait(1)];
+const mood: Record<string, "happy" | "sad" | "surprised" | "angry" | "afraid"> = { Gëzim: "happy", Trishtim: "sad", Habi: "surprised", Zemërim: "angry", Frikë: "afraid", Përshëndetje: "happy", Duartrokitje: "happy" };
+const make = (body: typeof A, seed: number, s: Script, x: number, f: "left" | "right") => { const r = new MotionEngine(body, lib, seed).perform(s, x, f); console.log(r.ok ? "ok " : "NOT OK", r.report.map((o) => `${o.over ? "+" : ""}${o.do}@${o.from?.toFixed(1) ?? ""}${o.status === "done" ? "" : `[${o.status} ${o.code ?? ""} ${o.message ?? ""}]`}`).join(" ")); return r; };
+const a1 = make(A, 7, cat(0), 620 / Pa, "right"), b1 = make(B, 21, cat(0.12), 1270 / Pb, "left"); const faceOf = (r: typeof a1): FaceScript => ({ feel: r.report.slice(1).map((o, i) => ({ t: o.from! + 0.05, is: mood[list[i]?.[0] ?? ""] ?? "neutral" as const, sec: 0.25 })) });
+const n1 = Math.max(a1.frames.length, b1.frames.length); a1.report.slice(1, -1).forEach((o, i) => lab.push([o.from! + 0.08, o.to!, list[i]![0]]));
+// 2: one continuous scene
+const X = 760, at = 4.7, T = (n: number) => n; const hug = 22.1;
+const sa: Script = [wait(0.4), { do: "go", x: X / Pa - new MotionEngine(A, lib).clasp(H / Pa), gait: "walk", with: { do: "wave", after: 0.7, sec: 2 } }, { do: "handshake", x: X / Pa, y: H / Pa, at }, { do: "talk", sec: 3.4 }, { do: "shrug" }, { do: "nod" }, { do: "react", feeling: "surprised" }, { do: "react", feeling: "happy" }, { do: "dance", sec: 5.4, bpm: 118 }, { do: "hug", x: X / Pa, at: hug, sec: 1.8 }, wait(1.2)];
+const sb: Script = [wait(1.7), { do: "wave", sec: 1.7 }, { do: "handshake", x: X / Pb, y: H / Pb, at }, wait(0.2), { do: "cross_arms", sec: 3.1 }, { do: "talk", sec: 3.2 }, { do: "clap", sec: 2 }, { do: "dance", sec: 5.2, bpm: 118 }, { do: "hug", x: X / Pb, at: hug, sec: 1.8 }, wait(1.2)];
+const a2 = make(A, 7, sa, -330 / Pa, "right"), b2 = make(B, 4, sb, X / Pb + new MotionEngine(B, lib).clasp(H / Pb), "left");
+const F = (r: typeof a1, f: FaceScript, seed: number, say: Array<[number, number, string]> = []) => ({ frames: withFace(r.frames, f, seed), say });
+const o = (r: typeof a1, d: string, n = 0) => r.report.filter((q) => q.do === d && !q.over)[n]!; const ta = o(a2, "talk").from!, tb = o(b2, "talk").from!;
+const fa: FaceScript = { feel: [{ t: 0.8, is: "happy" }, { t: ta, is: "neutral" }, { t: o(a2, "react").from!, is: "surprised", sec: 0.2 }, { t: o(a2, "react", 1).from!, is: "happy", sec: 0.3 }], say: [{ t: ta + 0.15, text: "I sent them our first video yesterday" }] };
+const fb: FaceScript = { feel: [{ t: 1.6, is: "happy" }, { t: 6, is: "neutral" }, { t: o(b2, "clap").from! - 0.6, is: "happy" }], say: [{ t: tb + 0.2, text: "They loved it! They want ten more!" }] };
+writeFileSync("s6.json", JSON.stringify({ hug, X, parts: [{ n: n1, a: F(a1, faceOf(a1), 5), b: F(b1, faceOf(b1), 9), lab }, { n: Math.max(a2.frames.length, b2.frames.length), a: F(a2, fa, 5), b: F(b2, fb, 9), lab: [], say: [[ta + 0.1, ta + 3.2, "I sent them our first video yesterday."], [tb + 0.1, tb + 3.1, "They loved it! They want ten more!"]] }] }));
+console.log("frames", n1, a2.frames.length, b2.frames.length);

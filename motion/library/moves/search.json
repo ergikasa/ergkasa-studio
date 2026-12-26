@@ -1,0 +1,16 @@
+{
+  "name": "search",
+  "says": "kërkon përreth: shikon anash, ulet pak, prek xhepat, ngre krahët",
+  "poses": [
+    { "t": 0.5, "nod": 3, "lean": 3, "tilt": 5, "shift": 0.02 },
+    { "t": 1.0, "nod": 5, "lean": 5, "tilt": -5, "shift": -0.02 },
+    { "t": 1.45, "lead": { "at": "hip", "side": 0.03, "up": -0.03, "off": 0.02, "elbow": 80 }, "other": { "at": "hip", "side": 0.03, "up": -0.03, "off": 0.02, "elbow": 80 }, "nod": 16, "lean": 9, "crouch": 0.02 },
+    { "t": 1.65, "lead": { "at": "hip", "side": 0.09, "up": 0.0, "off": 0.06, "elbow": 80 }, "other": { "at": "hip", "side": 0.09, "up": 0.0, "off": 0.06, "elbow": 80 }, "nod": 13, "lean": 8 },
+    { "t": 1.85, "lead": { "at": "hip", "side": 0.03, "up": -0.03, "off": 0.02, "elbow": 80 }, "other": { "at": "hip", "side": 0.03, "up": -0.03, "off": 0.02, "elbow": 80 }, "nod": 16, "lean": 9, "crouch": 0.02 },
+    { "t": 2.45, "lead": { "reach": [0.42, -0.42, 0.42], "elbow": 20 }, "other": { "reach": [0.42, -0.42, 0.42], "elbow": 20 }, "hand": "open", "nod": -3, "lean": -2, "shoulders": 0.7 },
+    { "t": 2.85, "lead": { "reach": [0.42, -0.44, 0.42], "elbow": 20 }, "other": { "reach": [0.42, -0.44, 0.42], "elbow": 20 }, "hand": "open", "nod": -1, "lean": -1, "shoulders": 0.6 }
+  ],
+  "glance": [{ "t": 0.2, "sec": 0.45, "to": -1 }, { "t": 0.78, "sec": 0.45, "to": 1 }],
+  "back": 0.55,
+  "approved": true
+}

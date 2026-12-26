@@ -1,0 +1,133 @@
+{
+  "name": "pull_knot",
+  "says": "Tregon me duar si zgjidhet një nyjë: dy grushtet bashkë para gjoksit, pastaj i tërheq duart ndaras.",
+  "calls": {
+    "en": [
+      "pulls a knot apart"
+    ],
+    "sq": [
+      "zgjidh nyjën me duar"
+    ]
+  },
+  "poses": [
+    {
+      "t": 0.55,
+      "lead": {
+        "reach": [
+          0.55,
+          -0.24,
+          -0.2
+        ]
+      },
+      "other": {
+        "reach": [
+          0.55,
+          -0.24,
+          -0.2
+        ]
+      },
+      "hand": "fist",
+      "nod": 8
+    },
+    {
+      "t": 0.95,
+      "lead": {
+        "reach": [
+          0.559,
+          -0.241,
+          -0.2
+        ]
+      },
+      "other": {
+        "reach": [
+          0.559,
+          -0.241,
+          -0.2
+        ]
+      },
+      "hand": "fist",
+      "lean": 2,
+      "nod": 9
+    },
+    {
+      "t": 1.2,
+      "lead": {
+        "reach": [
+          0.56,
+          -0.22,
+          -0.08
+        ]
+      },
+      "other": {
+        "reach": [
+          0.56,
+          -0.22,
+          -0.08
+        ]
+      },
+      "hand": "fist",
+      "nod": 7
+    },
+    {
+      "t": 1.4,
+      "lead": {
+        "reach": [
+          0.55,
+          -0.25,
+          -0.18
+        ]
+      },
+      "other": {
+        "reach": [
+          0.55,
+          -0.25,
+          -0.18
+        ]
+      },
+      "hand": "fist",
+      "nod": 8
+    },
+    {
+      "t": 1.85,
+      "lead": {
+        "reach": [
+          0.493,
+          -0.146,
+          0.42
+        ]
+      },
+      "other": {
+        "reach": [
+          0.493,
+          -0.146,
+          0.42
+        ]
+      },
+      "hand": "fist",
+      "lean": -3,
+      "shoulders": 0.02
+    },
+    {
+      "t": 2.35,
+      "lead": {
+        "reach": [
+          0.493,
+          -0.146,
+          0.42
+        ]
+      },
+      "other": {
+        "reach": [
+          0.493,
+          -0.146,
+          0.42
+        ]
+      },
+      "hand": "fist",
+      "lean": -3,
+      "shoulders": 0.02
+    }
+  ],
+  "back": 0.7,
+  "approved": true
+}

@@ -1,0 +1,152 @@
+{
+  "name": "wash_face",
+  "says": "Arta lahet në fytyrë",
+  "calls": {
+    "en": [
+      "washes her face"
+    ],
+    "sq": [
+      "lahet në fytyrë"
+    ]
+  },
+  "poses": [
+    {
+      "t": 0.6,
+      "lead": {
+        "reach": [
+          0.746,
+          -0.324,
+          -0.12
+        ]
+      },
+      "other": {
+        "reach": [
+          0.746,
+          -0.324,
+          -0.12
+        ]
+      },
+      "hand": "open",
+      "lean": 24,
+      "nod": 16
+    },
+    {
+      "t": 1,
+      "lead": {
+        "reach": [
+          0.79,
+          -0.338,
+          -0.14
+        ]
+      },
+      "other": {
+        "reach": [
+          0.79,
+          -0.338,
+          -0.14
+        ]
+      },
+      "hand": "open",
+      "lean": 27,
+      "nod": 17
+    },
+    {
+      "t": 1.5,
+      "lead": {
+        "at": "eyes",
+        "side": 0.045,
+        "up": -0.03,
+        "off": 0.03
+      },
+      "other": {
+        "at": "eyes",
+        "side": 0.045,
+        "up": -0.03,
+        "off": 0.03
+      },
+      "hand": "open",
+      "lean": 24,
+      "nod": 16
+    },
+    {
+      "t": 1.72,
+      "lead": {
+        "at": "eyes",
+        "side": 0.06,
+        "up": -0.09,
+        "off": 0.03
+      },
+      "other": {
+        "at": "eyes",
+        "side": 0.06,
+        "up": -0.09,
+        "off": 0.03
+      },
+      "hand": "open",
+      "lean": 23,
+      "nod": 15
+    },
+    {
+      "t": 1.94,
+      "lead": {
+        "at": "eyes",
+        "side": 0.045,
+        "up": 0.02,
+        "off": 0.03
+      },
+      "other": {
+        "at": "eyes",
+        "side": 0.045,
+        "up": 0.02,
+        "off": 0.03
+      },
+      "hand": "open",
+      "lean": 24,
+      "nod": 16
+    },
+    {
+      "t": 2.16,
+      "lead": {
+        "at": "eyes",
+        "side": 0.06,
+        "up": -0.09,
+        "off": 0.03
+      },
+      "other": {
+        "at": "eyes",
+        "side": 0.06,
+        "up": -0.09,
+        "off": 0.03
+      },
+      "hand": "open",
+      "lean": 23,
+      "nod": 15
+    },
+    {
+      "t": 2.7,
+      "lead": {
+        "reach": [
+          0.579,
+          -0.406,
+          0.1
+        ]
+      },
+      "other": {
+        "reach": [
+          0.579,
+          -0.406,
+          0.1
+        ]
+      },
+      "lean": 10,
+      "nod": -4
+    }
+  ],
+  "again": {
+    "from": 3,
+    "to": 5,
+    "times": 2
+  },
+  "back": 0.6,
+  "approved": true
+}
