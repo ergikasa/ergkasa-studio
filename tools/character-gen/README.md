@@ -6,7 +6,7 @@ Nga një histori, ose nga një figurë që ngarkon përdoruesi, te një karakter
 2. **Matja** gjen kyçet, sytë, gojën dhe ngjyrat (`measure.py`, `faces.py`). Një fletë e gabuar kthehet mbrapsht bashkë me
    arsyen, më së shumti tri herë.
 3. **Paketa** `erkasa.character/1` ndërtohet, kontrollohet nga Character Runtime dhe provohet me çdo lëvizje të miratuar.
-4. Dalin `movements.png` (pozat) dhe `movements.mp4` (filmi, nëse ka FFmpeg).
+4. Dalin `movements.png` (pozat), `expressions.png` (fytyrat) dhe `movements.mp4` (filmi, nëse ka FFmpeg).
 
 ## Nisja
 
@@ -29,6 +29,7 @@ Rezultati: `storage/characters/dritan/`. Dosja `storage/` nuk hyn në Git.
 | `upload FIGURA.png EMRI man\|woman`             | Karakteri kryesor nga figura e përdoruesit                                            |
 | `sheets PJESET.png FYTYRAT.png EMRI man\|woman` | Nga dy fleta që ekzistojnë, pa asnjë shërbim                                          |
 
+- `--keep-body`: ruan trupin që doli mirë dhe kërkon vetëm fytyrat e reja.
 - `--budget N`: më së shumti sa figura lejohet të kërkojë (4 nëse nuk thuhet).
 - `--model ID`: një model tjetër i të njëjtit shërbim, p.sh. `qwen-image-2.1-turbo`.
 - `QWEN_WORKSPACE_ID` ka formën `llm-...` (jo vetëm shifra); mund të vihet edhe e gjithë "API Host" nga konsola. Pa të

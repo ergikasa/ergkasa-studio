@@ -44,10 +44,12 @@ The top and the trousers have clearly different colours. No joint circles. Piece
     + STYLE
 )
 FACES = (
-    """{refs}Expression sheet: EIGHT heads of this same person in 4 columns and 2 rows, wide 16:9 image. Every head in strict side profile facing RIGHT, same size, same position inside its cell, neck ending in a straight cut, no clothes. Only the eyebrows, the eye and the mouth change.
-Row 1: 1 neutral, mouth closed. 2 happy smile, mouth closed. 3 speaking, mouth slightly open. 4 speaking, mouth wide open "ah".
-Row 2: 5 speaking, small round mouth "oh". 6 sad, mouth closed. 7 angry, eyebrows down, mouth closed. 8 surprised, eyebrows up, mouth open.
-Wide empty space between the heads. """
+    """Picture 1 shows the head of one person EIGHT times, in 4 columns and 2 rows. Draw this picture again: every head stays exactly where it is, same size, same strict side profile facing RIGHT, same outline, same line thickness, neck ending in a straight cut, no clothes, no collar.
+{who}Copy these onto ALL EIGHT heads without any change: hair, ear, nose, skin, wrinkles, the colour and thickness of the eyebrows, and any moustache or beard. A moustache or beard stays also when the mouth is open: the mouth opens below it. Add nothing that is not in picture 1: no freckles, no make-up, no other hair.
+Change ONLY the position of the eyebrows, the opening of the eye, and the mouth:
+Row 1: 1 neutral, mouth closed, as in picture 1. 2 happy smile, mouth closed. 3 speaking, mouth slightly open. 4 speaking, mouth wide open "ah", jaw down.
+Row 2: 5 speaking, small round mouth "oh". 6 sad, mouth closed, corners down. 7 angry, eyebrows down, mouth closed. 8 surprised, eyebrows up, mouth open.
+Wide 16:9 image, wide empty space between the heads. """
     + STYLE
 )
 FIELDS = dict(name=str, build=("man", "woman"), age=int, hair=str, face=str, top=str, trousers=str, shoes=str, part=str)
@@ -105,7 +107,7 @@ def check_parts(im, d, drawn=True):
         return
     # the model may hand back the person of the example instead of the one that was asked for
     if not EXAMPLE:
-        EXAMPLE.update(M.measure(LAYOUT[0], d + "/example")[1]["colours"])
+        EXAMPLE.update(M.measure(LAYOUT, d + "/example")[1]["colours"])
         shutil.rmtree(d + "/example")
     far = lambda k: np.linalg.norm(M.lab(EXAMPLE[k])[0] - M.lab(R["colours"][k])[0])
     if sum(far(k) < 12 for k in ("hair", "top", "trousers", "foot")) >= 3:
@@ -127,20 +129,27 @@ def check_faces(im, d):
 
     hair = np.median(p.lab[int(0.04 * p.h) : int(0.2 * p.h)][p.m[int(0.04 * p.h) : int(0.2 * p.h)] > 0], 0)
     dh, ds = far(hair, R["colours"]["hair"]), far(q["skin"], R["colours"]["skin"])
+    wrong = []
     if dh > 24:
-        raise M.SheetError(
-            f"the hair has another colour than on the first sheet (distance {dh:.0f}): not the same person"
-        )
-    if ds > 20:
-        raise M.SheetError(
-            f"the skin has another colour than on the first sheet (distance {ds:.0f}): not the same person"
-        )
+        wrong.append(f"the hair has another colour than on the first sheet (distance {dh:.0f}): not the same person")
+    if ds > 20 and far(q["skin"], R["colours"]["top"]) < ds:
+        wrong.append("there is a collar under the heads: the neck must end in a straight cut, bare, without clothes")
+    elif ds > 20:
+        wrong.append(f"the skin has another colour than on the first sheet (distance {ds:.0f}): not the same person")
+    own = F.read(d + "/heads.png")
+    wrong += F.same_everywhere(Sh, q, (own, F.place(own, R, None)))
+    if wrong:
+        raise M.SheetError("; ".join(wrong))
 
 
-LAYOUT = [
-    os.path.join(HERE, "layout_parts.png"),
-    os.path.join(HERE, "layout_faces.png"),
-]  # two finished sheets: they show the arrangement and the style better than words
+def person_sheet(d):
+    """the reference for the faces: this person's own head, eight times"""
+    cv2.imwrite(d + "/heads.png", F.eight_times(d + "/parts.png", load(d + "/look/report.json")))
+    return d + "/heads.png"
+
+
+# a finished sheet: it shows the arrangement and the style better than words
+LAYOUT = os.path.join(HERE, "layout_parts.png")
 
 
 def with_refs(text, own, layout, who):
@@ -193,8 +202,11 @@ def finish(d, name, build):
     return dict(**r, **film, warnings=load(look + "/report.json")["warnings"])
 
 
-def character(painter, name, build, who, own, out, only_sheets=False, given=None):
+def character(painter, name, build, who, own, out, only_sheets=False, given=None, keep_body=False):
     d = f"{out}/{slug(name)}"
+    body = W.read(d + "/parts.png") if keep_body else None
+    if keep_body and body is None:
+        raise StepError(f"there is no body to keep in {d}")
     if os.path.exists(d + "/made.json"):  # an earlier one is never thrown away: its pictures were paid for
         os.rename(d, f"{d}_before_{time.strftime('%Y%m%d-%H%M%S')}")
     shutil.rmtree(d, ignore_errors=True)
@@ -205,10 +217,16 @@ def character(painter, name, build, who, own, out, only_sheets=False, given=None
     try:
         if given:
             check_parts(given[0], d, drawn=False)
+            person_sheet(d)
             check_faces(given[1], d)
         else:
-            draw(painter, "parts", *with_refs(PARTS, own, LAYOUT[0], who), check_parts, d, log)
-            draw(painter, "faces", *with_refs(FACES, [d + "/parts.png"], LAYOUT[1], ""), check_faces, d, log)
+            if body is None:
+                draw(painter, "parts", *with_refs(PARTS, own, LAYOUT, who), check_parts, d, log)
+            else:
+                check_parts(body, d, drawn=False)
+                print("  parts: the body that is already there is kept", flush=True)
+            traits = FACES.replace("{who}", who + " Of this, only the head is in the picture.\n" if who else "")
+            draw(painter, "faces", traits, [person_sheet(d)], check_faces, d, log)
     finally:
         save(made, d + "/made.json")
     if not only_sheets:
@@ -267,6 +285,7 @@ def main():
             q.add_argument("--model", help="another model of the same service")
         if n in ("example", "story", "upload"):
             q.add_argument("--budget", type=int, default=4, help="the most pictures it may ask for (default 4)")
+            q.add_argument("--keep-body", action="store_true", help="only new faces, for the body of the last run")
             q.add_argument("--sheets", action="store_true", help="stop after the two sheets")
         if n in ("example", "story"):
             q.add_argument("--only", help="one person of the cast")
@@ -307,7 +326,9 @@ def main():
     for name, build, who, own in jobs:
         try:
             hand = painter or (None if given else Files(f"{o.paint[6:]}/{slug(name)}"))
-            character(hand, name, build, who, own, out, getattr(o, "sheets", False), given)
+            character(
+                hand, name, build, who, own, out, getattr(o, "sheets", False), given, getattr(o, "keep_body", False)
+            )
             done.append(name)
         except (M.SheetError, StepError) as e:
             print("  STOPPED:", e)

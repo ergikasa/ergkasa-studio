@@ -38,7 +38,6 @@ def read(sheet, names=None):
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
     x0, y0, w, h = [int(v) for v in st[big[0], :4]]
     P0 = M.Piece(im, lb == big[0], st[big[0], :4])
-    int(h * 0.82)  # a head that looks to the left has its nose there: the neck is not in the middle
     # paper seen between locks of hair, behind the face
     paper = (np.abs(im.astype(int) - bgc).max(2) < tol).astype(np.uint8)
     n_, l_, s_, c_ = cv2.connectedComponentsWithStats(paper & (m > 0).astype(np.uint8), connectivity=4)
@@ -86,6 +85,135 @@ def read(sheet, names=None):
     return dict(bgc=bgc, C=C, D=D, p=p, O={n: round(o[2], 3) for n, o in O.items()}, line=None)
 
 
+def own_head(parts, rep):
+    """the head of the parts sheet with a neck that ends in a straight cut, on plain paper: colours and mask"""
+    im = cv2.imread(parts, cv2.IMREAD_COLOR)
+    _, _, _, lb, st, big = M.pieces(im)
+    body = min(big, key=lambda i: st[i, 0])
+    F, u = rep["face"], rep["unit"]
+    y0, chin = int(st[body, 1]), F["chin"] / u
+    a, b = F["edges"][0] / u, F["throat"] / u
+    end = int(chin + 0.2 * (chin - y0))
+    line = max(2, round(rep["line"] / u / 2))
+    m = (lb == body).astype(np.uint8)
+    # the last row where the whole neck is free: from there it is drawn on, straight down to the cut
+    row = int(min(min(y for x, y in F["collar"] if F["edges"][0] < x < F["throat"]), F["row"]) / u) - 2 * line
+    skin = np.float32(M.lab(rep["colours"]["skin"])[0])
+    c = np.linalg.norm(cv2.cvtColor(np.float32(im[row : row + 1]) / 255, cv2.COLOR_BGR2LAB)[0] - skin, axis=1) < 20
+    left = right = int((a + b) / 2)
+    while left > a - 6 * line and c[left - 1]:
+        left -= 1
+    while right < b and c[right + 1]:
+        right += 1
+    X, Y = np.meshgrid(np.arange(im.shape[1]), np.arange(im.shape[0]))
+    keep = m * ((Y < row) | ((X > right) & (Y < chin + 3 * line)) | ((X < left - 2 * line) & (Y < F["row"] / u)))
+    k, l_, s_, _ = cv2.connectedComponentsWithStats(keep.astype(np.uint8), connectivity=8)
+    keep = (l_ == 1 + int(np.argmax(s_[1:, 4]))).astype(np.uint8)
+    neck = im.copy()
+    neck[:] = rep["colours"]["skin"]
+    below = int(max(row, chin))
+    for p, q in (((left, row), (left, end)), ((right, below), (right, end)), ((left, end), (right, end))):
+        cv2.line(neck, p, q, (26, 24, 24), 2 * line, cv2.LINE_AA)
+    box = np.zeros_like(m)
+    cv2.rectangle(box, (left - line, row - 1), (right + line, end + line - 1), 1, -1)
+    box[:below, right:] = 0
+    out = np.where(keep[..., None] > 0, im, neck)
+    mask = np.maximum(keep, box)
+    x0, x1 = np.nonzero(mask.any(0))[0][[0, -1]]
+    return out[y0 : end + line, x0 : x1 + 1], mask[y0 : end + line, x0 : x1 + 1]
+
+
+def eight_times(parts, rep, size=(2048, 1152)):
+    """the reference for the sheet of faces: the person's own head, eight times, where the eight heads must be"""
+    head, m = own_head(parts, rep)
+    k = 0.72 * size[1] / 2 / head.shape[0]
+    head = cv2.resize(head, None, fx=k, fy=k, interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    m = cv2.GaussianBlur(cv2.resize(m.astype(np.float32), head.shape[1::-1]), (0, 0), 0.7)[..., None]
+    sheet = np.full((size[1], size[0], 3), 0xE7, np.uint8)
+    h, w = head.shape[:2]
+    for i in range(8):
+        x, y = int((i % 4 + 0.5) * size[0] / 4 - w / 2), int((i // 4 + 0.5) * size[1] / 2 - h / 2)
+        sheet[y : y + h, x : x + w] = (head * m + sheet[y : y + h, x : x + w] * (1 - m)).astype(np.uint8)
+    return sheet
+
+
+def marks(f, m, skin, box, thick):
+    """the thick shapes of a part of the face that are not skin (a moustache, a beard, a brow; no strokes): mask and colours"""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    c = cv2.cvtColor(np.float32(f[y0:y1, x0:x1]) / 255, cv2.COLOR_BGR2LAB)
+    o = (np.linalg.norm(c - np.float32(skin), axis=2) > 20) & (cv2.erode(m, EL(3))[y0:y1, x0:x1] > 0)
+    return cv2.morphologyEx(o.astype(np.uint8), cv2.MORPH_OPEN, EL(thick)), c
+
+
+def belongs(S, q):
+    """what belongs to the person, for every head: how much moustache or beard (share of the calm head's), how light the brows are"""
+    p, names = S["p"], list(S["C"])
+    f0, m0 = S["C"]["neutral"]
+    ex, ey = q["eye"]["at"][0] + p.x, q["eye"]["at"][1] + p.y
+    ew, eh = q["eye"]["size"]
+    f = cv2.cvtColor(np.float32(f0) / 255, cv2.COLOR_BGR2LAB)
+    # the skin of the cheek: the neck may be in the shade, or in a collar
+    cheek = f[int(ey + 1.3 * eh) : int(ey + 2.6 * eh), int(ex - 1.8 * ew) : int(ex + 0.4 * ew)]
+    skin = np.median(cheek.reshape(-1, 3), 0)
+    # the lower face, in front of the ear
+    low = (ex - 2.2 * ew, q["nose"] + p.y, m0.shape[1], q["chin"] + p.y - 0.02 * p.h)
+    t = max(3, int(0.012 * p.h))
+    o, c = marks(f0, m0, skin, low, t)
+    has = bool(o.sum() > 0.003 * p.h * p.h)
+    hair = {n: 1.0 for n in names}
+    if has:
+        col = np.median(c[o > 0], 0)
+        size = {n: sum_like(marks(*S["C"][n], skin, low, t), col) for n in names}
+        hair = {n: size[n] / max(size["neutral"], 1) for n in names}
+    up = (ex - 2.4 * ew, ey - 5.5 * eh, ex + 2.2 * ew, ey - 1.1 * eh)
+    brow = {}
+    for n in names:
+        o, c = marks(*S["C"][n], skin, up, 2)
+        L = c[..., 0][o > 0]
+        brow[n] = np.percentile(L, (50, 75)) if len(L) > 0.0004 * p.h * p.h else None
+    return has, hair, brow
+
+
+def same_everywhere(S, q, own=None):
+    """a moustache or beard and the colour of the brows must be the same on all heads, and the faces must differ. own: the sheet with
+    the person's own head, read the same way. Returns what is wrong, in words for the image model"""
+    names, wrong = list(S["C"]), []
+    at = lambda l: ", ".join(str(names.index(n) + 1) for n in l)
+    has, hair, brow = belongs(S, q)
+    if own:
+        had, _, was = belongs(*own)
+        if had and not has:
+            wrong.append("the moustache or beard of the person is missing: it must be on all eight heads")
+        if had is False and has:
+            wrong.append("the person has no moustache and no beard: take it away on all eight heads")
+        if was["neutral"] is not None and brow["neutral"] is not None and unlike(was["neutral"], brow["neutral"]):
+            wrong.append("the eyebrows have another colour than those of the person")
+    gone = [n for n in names if hair[n] < 0.45]
+    if gone:
+        wrong.append(f"the moustache or beard of head 1 is missing on head {at(gone)}: it must be on all eight heads")
+    if brow["neutral"] is not None:
+        other = [n for n in names if brow[n] is not None and unlike(brow[n], brow["neutral"])]
+        if other:
+            wrong.append(
+                f"the eyebrows on head {at(other)} have another colour than on head 1: keep their colour, change only their position"
+            )
+    nose = int(q["nose"] + S["p"].y)
+    still = [n for n in names if n not in ("neutral", "angry") and not S["D"][n][nose:].any()]
+    still += ["angry"] if "angry" in names and not S["D"]["angry"][:nose].any() else []
+    if still:
+        wrong.append(f"the expression on head {at(still)} is the same as on head 1")
+    return wrong
+
+
+def unlike(a, b):  # both measures: the outline of a light brow, or the white of a wide eye, must not decide alone
+    return bool(np.all(np.abs(a - b) > 30))
+
+
+def sum_like(found, col):
+    o, c = found
+    return float(((np.linalg.norm(c - col, axis=2) < 18) & (o > 0)).sum())
+
+
 def place(S, rep, side):
     """how large the heads are on this body, where, and the two rows that matter: between eye and mouth, and where the neck begins"""
     p = S["p"]
@@ -105,7 +233,6 @@ def place(S, rep, side):
     edges = [F["edges"][0], F["throat"] if under else F["edges"][1]]
     x = (edges[0] + edges[1]) / 2 - (nb[0] + nb[1]) / 2 * k
     y = F["chin"] - chin * k
-    [np.nonzero(d[int(p.y + nose) :])[0] for n, d in S["D"].items()]
     first = min(
         [
             int(np.nonzero(d[int(p.y + nose + 0.02 * h) :].any(1))[0][0])

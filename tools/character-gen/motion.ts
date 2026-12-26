@@ -7,7 +7,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   actorFrame,
@@ -162,6 +162,30 @@ async function show(pkg: string, file: string, name: string, out: string): Promi
   g.textAlign = "left";
   g.fillText(name, 14, 32);
   writeFileSync(`${out}.png`, sheet.toBuffer("image/png"));
+
+  // every expression, large: with open eyes, and below with shut ones
+  const S = 360;
+  const low: string[] = look.side.low;
+  const up: string[] = look.side.up;
+  const all = createCanvas(S * low.length, S * 2);
+  const h = all.getContext("2d");
+  h.fillStyle = "#efe9df";
+  h.fillRect(0, 0, all.width, all.height);
+  const k = S / (c.manifest.identity.height * 0.31);
+  low.forEach((mouth, i) => {
+    for (const shut of [0, 1]) {
+      const one = createCanvas(S, S);
+      const u = Math.max(0, up.indexOf(mouth));
+      const channels = { body_yaw: 90, x_side_up: u, x_side_low: i, x_side_shut: shut ? u : -1 };
+      const to = { x: S * 0.42, y: c.manifest.identity.height * k + 14, scale: k };
+      drawCharacter(c, one.getContext("2d") as Json, evaluate(c, { channels }), to);
+      h.drawImage(one, S * i, S * shut);
+    }
+    h.fillStyle = "#1d2433";
+    h.font = "500 18px Montserrat";
+    h.fillText(mouth, S * i + 12, 26);
+  });
+  writeFileSync(join(dirname(out), "expressions.png"), all.toBuffer("image/png"));
 
   const ffmpeg = process.env["ERKASA_FFMPEG"] ?? "ffmpeg";
   if (spawnSync(ffmpeg, ["-version"], { stdio: "ignore" }).status !== 0) {
