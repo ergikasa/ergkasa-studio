@@ -1,0 +1,42 @@
+{
+ "tall": 2252.984,
+ "leg": 938.8725196594751,
+ "hips": 1.2205959552588068,
+ "knee": [
+  -1.5257948636271625,
+  -3.873176706631488
+ ],
+ "legs": [
+  451.8722164152162,
+  487.0003032442588
+ ],
+ "side": {
+  "heads": [
+   0
+  ],
+  "up": [
+   "neutral",
+   "smile",
+   "sad",
+   "angry",
+   "surprised"
+  ],
+  "low": [
+   "neutral",
+   "smile",
+   "talk",
+   "ah",
+   "o",
+   "sad",
+   "angry",
+   "surprised"
+  ],
+  "hands": [
+   "relaxed",
+   "grip",
+   "fist",
+   "point",
+   "open"
+  ]
+ }
+}

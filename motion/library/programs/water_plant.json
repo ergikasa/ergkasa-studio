@@ -1,0 +1,33 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "water a plant",
+  "effect": "the plant has water",
+  "stages": [
+   { "id": "bring", "keep": [ ["hand_near", "hold", "can.handle"] ], "reach": [ ["can.spout", "above", "plant"] ], "look": "plant" },
+   { "id": "water", "keep": [ ["hand_near", "hold", "can.handle"] ], "do": ["can.spout", "pour", "plant"], "times": 3, "effort": "light" },
+   { "id": "done", "keep": [ ["hand_near", "hold", "can.handle"] ], "look": "plant" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "can",
+    "at": [-0.4, 0.8, 0],
+    "mass": 0.05,
+    "carried": true,
+    "rest": 0,
+    "has": {
+     "handle": { "at": [0, 0], "dir": 90 },
+     "spout": { "at": [0.36, -0.05], "dir": 0 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "plant", "at": [0, 0.55] }
+  ]
+ },
+ "stands": [0.6, 0.75, 0.9, 1.05],
+ "mood": "glad"
+}

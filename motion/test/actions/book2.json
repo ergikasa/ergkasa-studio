@@ -1,0 +1,478 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Nora merr librin nga tavolina dhe e vendos në raft pranë librave të tjerë.",
+ "title": "Libri në raft",
+ "setting": {
+  "where": "indoors",
+  "back": "#c7cfc4",
+  "ground": "#94683f",
+  "light": "evening"
+ },
+ "mood": "glad",
+ "things": [
+  {
+   "id": "table",
+   "what": "tavolinë",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -40.0,
+       0
+      ],
+      [
+       -40.0,
+       70
+      ]
+     ],
+     "thick": 5,
+     "colour": "#a9794e",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       40.0,
+       0
+      ],
+      [
+       40.0,
+       70
+      ]
+     ],
+     "thick": 5,
+     "colour": "#a9794e",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -45.0,
+       68
+      ],
+      [
+       45.0,
+       74
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a9794e",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       20,
+       74
+      ],
+      [
+       34,
+       88
+      ]
+     ],
+     "thick": 0,
+     "colour": "#f3e3c6",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      -8,
+      74
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "book",
+   "what": "libër",
+   "fixed": false,
+   "stands": "table.top",
+   "gap": 0,
+   "foot": [
+    3,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 0.8,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       26
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a4453a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       1,
+       20
+      ],
+      [
+       5,
+       23
+      ]
+     ],
+     "thick": 0,
+     "colour": "#e7b94d",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "spine",
+     "at": [
+      3,
+      13
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "foot",
+     "at": [
+      3,
+      0
+     ],
+     "dir": 96,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "shelf",
+   "what": "raft librash",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 130,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       100,
+       190
+      ]
+     ],
+     "thick": 0,
+     "colour": "#7d5a3c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       8
+      ],
+      [
+       94,
+       60
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       68
+      ],
+      [
+       94,
+       120
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       128
+      ],
+      [
+       94,
+       180
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       40,
+       68
+      ],
+      [
+       48,
+       98
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5f7f8f",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       49,
+       68
+      ],
+      [
+       55,
+       94
+      ]
+     ],
+     "thick": 0,
+     "colour": "#c9835c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       56,
+       68
+      ],
+      [
+       64,
+       100
+      ]
+     ],
+     "thick": 0,
+     "colour": "#7fa08c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       20,
+       128
+      ],
+      [
+       28,
+       158
+      ]
+     ],
+     "thick": 0,
+     "colour": "#c9a65c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       29,
+       128
+      ],
+      [
+       36,
+       154
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5f7f8f",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       12,
+       8
+      ],
+      [
+       40,
+       36
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a27a52",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       50,
+       8
+      ],
+      [
+       58,
+       38
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b98a9c",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "place",
+     "at": [
+      34,
+      68
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te tavolina",
+   "go": "table.top",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "merr librin",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "shkon te rafti",
+   "go": "shelf.place",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e vendos",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [
+    [
+     "book.foot",
+     "rest",
+     "shelf.place"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e lë",
+   "go": "",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "shelf.place"
+  }
+ ],
+ "leaves": true,
+ "look": [
+  "merr librin me dorë",
+  "libri rri në raft pasi e lëshon"
+ ],
+ "cannot": []
+}

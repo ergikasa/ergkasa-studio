@@ -1,0 +1,39 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "saw a log",
+  "effect": "the log is cut",
+  "stages": [
+   { "id": "set", "keep": [ ["hand_near", "hold", "saw.handle"] ], "look": "cut" },
+   { "id": "saw", "keep": [ ["hand_near", "hold", "saw.handle"], ["hand_far", "touch", "log.side"] ], "do": ["saw.teeth", "slide", "cut"], "times": 8, "effort": "firm" },
+   { "id": "done", "keep": [ ["hand_near", "hold", "saw.handle"] ], "look": "cut" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "log",
+    "at": [0.13, 0.72, 0],
+    "mass": 0.05,
+    "has": {
+     "side": { "at": [-0.085, 0.075], "dir": 35 }
+    }
+   },
+   {
+    "id": "saw",
+    "at": [-0.5, 1, -30],
+    "mass": 0.015,
+    "carried": true,
+    "has": {
+     "handle": { "at": [0, 0], "dir": 70 },
+     "teeth": { "at": [0.3, -0.06], "dir": 0 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "cut", "at": [0, 0.8], "to": [0.26, 0.8], "dir": 90, "lane": [0, -0.055] }
+  ]
+ },
+ "stands": [0.5, 0.65, 0.8, 0.95]
+}

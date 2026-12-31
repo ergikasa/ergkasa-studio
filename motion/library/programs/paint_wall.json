@@ -1,0 +1,32 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "paint a wall",
+  "effect": "the wall is painted",
+  "stages": [
+   { "id": "raise", "keep": [ ["hand_near", "hold", "roller.handle"] ], "look": "wall" },
+   { "id": "paint", "keep": [ ["hand_near", "hold", "roller.handle"] ], "do": ["roller.head", "roll", "wall"], "times": 6, "effort": "light" },
+   { "id": "look at it", "keep": [ ["hand_near", "hold", "roller.handle"] ], "look": "wall" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "roller",
+    "at": [-0.5, 1.1, -38],
+    "mass": 0.012,
+    "carried": true,
+    "has": {
+     "handle": { "at": [0, 0], "dir": 90 },
+     "head": { "at": [0, 0.42], "deep": 0.02 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "wall", "at": [0, 0.2], "to": [0, 3.2], "dir": 180, "lane": [0.115, 0.04] }
+  ]
+ },
+ "stands": [0.75, 0.9, 1],
+ "mood": "glad"
+}

@@ -1,0 +1,40 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "a man splits wood",
+  "effect": "the log is in two, the axe is in the stump",
+  "stages": [
+   { "id": "come", "keep": [], "go": "axe.middle" },
+   { "id": "take", "keep": [ ["hand_near", "hold", "axe.middle"] ] },
+   { "id": "carry", "keep": [ ["hand_near", "hold", "axe.middle"] ], "go": "log" },
+   { "id": "aim", "keep": [ ["hand_far", "hold", "axe.end"], ["hand_near", "hold", "axe.middle"] ], "look": "log" },
+   { "id": "split", "keep": [ ["hand_far", "hold", "axe.end"], ["hand_near", "hold", "axe.middle"] ], "do": ["axe.edge", "hit", "log"], "times": 3, "effort": "heavy" },
+   { "id": "leave the axe", "keep": [ ["hand_near", "hold", "axe.middle"] ], "reach": [ ["axe.edge", "insert", "stump"] ], "effort": "firm" },
+   { "id": "look at it", "keep": [], "look": "log" },
+   { "id": "go away", "keep": [], "go": "away" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "axe",
+    "at": [-2.2, 0.56, 168],
+    "mass": 0.05,
+    "rest": -48,
+    "has": {
+     "end": { "at": [0, -0.22], "dir": 90 },
+     "middle": { "at": [0, 0.1], "dir": 90 },
+     "edge": { "at": [0.09, 0.5], "dir": 0, "deep": 0.05 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "log", "at": [0, 0.54], "dir": 90 },
+   { "id": "stump", "at": [0.02, 0.3], "dir": -125 },
+   { "id": "away", "at": [4.6, 1.35] }
+  ]
+ },
+ "around": -5.3,
+ "stands": [0.45, 0.6, 0.75, 0.9]
+}

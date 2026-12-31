@@ -1,0 +1,514 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Victor merr çekiçin dhe gozhdën nga tavolina, e vendos gozhdën në mur dhe e ngul me disa goditje.",
+ "title": "Gozhda në mur",
+ "setting": {
+  "where": "indoors",
+  "back": "#c9b79c",
+  "ground": "#8a6242",
+  "light": "day"
+ },
+ "mood": "calm",
+ "things": [
+  {
+   "id": "table",
+   "what": "tavolinë pune",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -35.0,
+       0
+      ],
+      [
+       -35.0,
+       72
+      ]
+     ],
+     "thick": 5,
+     "colour": "#9a6b43",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       35.0,
+       0
+      ],
+      [
+       35.0,
+       72
+      ]
+     ],
+     "thick": 5,
+     "colour": "#9a6b43",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -40.0,
+       70
+      ],
+      [
+       40.0,
+       76
+      ]
+     ],
+     "thick": 0,
+     "colour": "#9a6b43",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      -18,
+      76
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "side",
+     "at": [
+      14,
+      76
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "hammer",
+   "what": "çekiç",
+   "fixed": false,
+   "stands": "table.top",
+   "gap": 0,
+   "foot": [
+    -6,
+    31
+   ],
+   "tilt": 90,
+   "carry": -40,
+   "kg": 0.7,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       29
+      ]
+     ],
+     "thick": 3.4,
+     "colour": "#c48f57",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -6,
+       28
+      ],
+      [
+       8,
+       34.5
+      ]
+     ],
+     "thick": 0,
+     "colour": "#7b848b",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       8,
+       27.4
+      ],
+      [
+       10.5,
+       35
+      ]
+     ],
+     "thick": 0,
+     "colour": "#9aa4ab",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "grip",
+     "at": [
+      0,
+      6
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "face",
+     "at": [
+      10.5,
+      31
+     ],
+     "dir": 0,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "nail",
+   "what": "gozhdë",
+   "fixed": false,
+   "stands": "table.side",
+   "gap": 0,
+   "foot": [
+    5,
+    -1
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 0.02,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       11,
+       0
+      ]
+     ],
+     "thick": 1.3,
+     "colour": "#aab2b8",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       -1.6
+      ],
+      [
+       0,
+       1.6
+      ]
+     ],
+     "thick": 1.2,
+     "colour": "#7b848b",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "tip",
+     "at": [
+      11,
+      0
+     ],
+     "dir": 0,
+     "to": null,
+     "deep": 8,
+     "next": null
+    },
+    {
+     "name": "head",
+     "at": [
+      0,
+      0
+     ],
+     "dir": 180,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "body",
+     "at": [
+      4,
+      0
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "wall",
+   "what": "mur",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 110,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       40,
+       262
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b9a184",
+     "front": true
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       41,
+       12
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8f7a60",
+     "front": true
+    }
+   ],
+   "points": [
+    {
+     "name": "spot",
+     "at": [
+      0,
+      146
+     ],
+     "dir": 0,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te tavolina",
+   "go": "table.top",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "merr çekiçin dhe gozhdën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "hammer.grip"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "nail.body"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "shkon te muri",
+   "go": "wall.spot",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "hammer.grip"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "nail.body"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "vendos gozhdën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "hammer.grip"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "nail.body"
+    ]
+   ],
+   "reach": [
+    [
+     "nail.tip",
+     "insert",
+     "wall.spot"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "wall.spot"
+  },
+  {
+   "id": "e kap",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "hammer.grip"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "nail.body"
+    ],
+    [
+     "nail.tip",
+     "insert",
+     "wall.spot"
+    ]
+   ],
+   "reach": [],
+   "do": [
+    "hammer.face",
+    "hit",
+    "nail.head"
+   ],
+   "times": 2,
+   "much": "little",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e ngul",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "hammer.grip"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "nail.body"
+    ],
+    [
+     "nail.tip",
+     "insert",
+     "wall.spot"
+    ]
+   ],
+   "reach": [],
+   "do": [
+    "hammer.face",
+    "hit",
+    "nail.head"
+   ],
+   "times": 4,
+   "much": "full",
+   "effort": "firm",
+   "look": ""
+  },
+  {
+   "id": "e shikon",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "hammer.grip"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "wall.spot"
+  }
+ ],
+ "leaves": false,
+ "look": [
+  "merr dy gjëra nga tavolina",
+  "mban gozhdën në mur",
+  "gozhda hyn me çdo goditje"
+ ],
+ "cannot": []
+}

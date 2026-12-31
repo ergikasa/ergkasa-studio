@@ -1,0 +1,42 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "a woman waters her plant",
+  "effect": "the plant stands up, the can is on the cupboard",
+  "stages": [
+   { "id": "come", "keep": [], "go": "can.handle" },
+   { "id": "take", "keep": [ ["hand_near", "hold", "can.handle"] ] },
+   { "id": "carry", "keep": [ ["hand_near", "hold", "can.handle"] ], "go": "plant" },
+   { "id": "bring", "keep": [ ["hand_near", "hold", "can.handle"] ], "reach": [ ["can.spout", "above", "plant"] ], "look": "plant" },
+   { "id": "water", "keep": [ ["hand_near", "hold", "can.handle"] ], "do": ["can.spout", "pour", "plant"], "times": 3, "effort": "light" },
+   { "id": "to the cupboard", "keep": [ ["hand_near", "hold", "can.handle"] ], "go": "cupboard" },
+   { "id": "put it down", "keep": [ ["hand_near", "hold", "can.handle"] ], "reach": [ ["can.base", "rest", "cupboard"] ], "look": "cupboard" },
+   { "id": "let go", "keep": [], "look": "away" },
+   { "id": "go away", "keep": [], "go": "away" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "can",
+    "at": [-2.1, 1.05, 0],
+    "mass": 0.05,
+    "rest": 0,
+    "has": {
+     "handle": { "at": [0, 0], "dir": 90 },
+     "spout": { "at": [0.36, -0.05], "dir": 0 },
+     "base": { "at": [0, -0.25], "dir": 90 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "plant", "at": [0, 0.55] },
+   { "id": "cupboard", "at": [1.75, 0.78], "dir": 90 },
+   { "id": "away", "at": [4.6, 1.35] }
+  ]
+ },
+ "around": -5.2,
+ "stands": [0.45, 0.6, 0.75, 0.9],
+ "mood": "glad"
+}

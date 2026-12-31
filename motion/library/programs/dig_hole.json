@@ -1,0 +1,43 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "dig a hole",
+  "effect": "soil lies on the heap",
+  "stages": [
+   { "id": "set", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "reach": [ ["shovel.blade", "touch", "soil"] ], "look": "soil" },
+   { "id": "push", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"], ["foot_far", "touch", "shovel.step"] ], "do": ["shovel.blade", "insert", "soil"], "effort": "heavy" },
+   { "id": "loosen", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "do": ["shovel.blade", "turn", "soil"], "effort": "heavy" },
+   { "id": "lift", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "reach": [ ["shovel.load", "above", "soil"], ["shovel.load", "level", "soil"] ], "much": "full", "effort": "heavy" },
+   { "id": "throw", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "do": ["shovel.load", "pour", "heap"], "effort": "firm" },
+   { "id": "set again", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "reach": [ ["shovel.blade", "touch", "soil"] ], "look": "soil" },
+   { "id": "push again", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"], ["foot_far", "touch", "shovel.step"] ], "do": ["shovel.blade", "insert", "soil"], "effort": "heavy" },
+   { "id": "loosen again", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "do": ["shovel.blade", "turn", "soil"], "effort": "heavy" },
+   { "id": "lift again", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "reach": [ ["shovel.load", "above", "soil"], ["shovel.load", "level", "soil"] ], "much": "full", "effort": "heavy" },
+   { "id": "throw again", "keep": [ ["hand_near", "hold", "shovel.upper"], ["hand_far", "hold", "shovel.lower"] ], "do": ["shovel.load", "pour", "heap"], "effort": "firm" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "shovel",
+    "at": [-0.35, 1, 18],
+    "mass": 0.05,
+    "carried": true,
+    "rest": 26,
+    "has": {
+     "upper": { "at": [0, 0.52], "dir": 90 },
+     "lower": { "at": [0, 0.06], "dir": 90 },
+     "blade": { "at": [0, -0.74], "dir": -90, "deep": 0.19 },
+     "step": { "at": [0.02, -0.46] },
+     "load": { "at": [0, -0.6], "dir": -60 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "soil", "at": [0, 0], "dir": -76 },
+   { "id": "heap", "at": [0.62, 0.12] }
+  ]
+ },
+ "stands": [0.55, 0.65, 0.75]
+}

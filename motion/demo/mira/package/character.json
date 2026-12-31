@@ -1,0 +1,2203 @@
+{
+ "schema": "erkasa.character/1",
+ "id": "chr_mira",
+ "version": 1,
+ "name": "Mira",
+ "purpose": "reference",
+ "identity": {
+  "build": "woman",
+  "height": 2252.98,
+  "heads": 6.5,
+  "palette": {
+   "skin": "#FEC396",
+   "skinShadow": "#DAA781",
+   "eyes": "#1B292E",
+   "hair": "#C4571F"
+  },
+  "hairStyle": "ponytail",
+  "facialHair": "none",
+  "marks": [
+   "freckles"
+  ],
+  "ageYears": 25
+ },
+ "fingerprint": "242621b09e8a3b7966e457e234f782375ff84efb0b6c51263b9b2409e683b3c4",
+ "formats": {
+  "rig": "erkasa.rig.layered/1",
+  "channels": "erkasa.humanoid/1"
+ },
+ "compatibility": {
+  "minRuntime": 3
+ },
+ "origin": "root",
+ "skeleton": {
+  "bones": [
+   {
+    "id": "root",
+    "at": [
+     0,
+     0
+    ],
+    "angle": -90,
+    "length": 0
+   },
+   {
+    "id": "side_r_pelvis",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_spine_1",
+    "parent": "side_r_pelvis",
+    "at": [
+     -0.985,
+     -1204.734
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_spine_2",
+    "parent": "side_r_spine_1",
+    "at": [
+     -3.546,
+     -1357.484
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_spine_3",
+    "parent": "side_r_spine_2",
+    "at": [
+     -6.107,
+     -1510.234
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_spine_4",
+    "parent": "side_r_spine_3",
+    "at": [
+     -8.668,
+     -1662.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_shoulders",
+    "parent": "side_r_spine_4",
+    "at": [
+     -19.7,
+     -1733.484
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_head",
+    "parent": "side_r_shoulders",
+    "at": [
+     14.9,
+     -1883.584
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_leg_l_upper",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_leg_l_lower",
+    "parent": "side_r_leg_l_upper",
+    "at": [
+     -12.032,
+     -694.272
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_foot_l",
+    "parent": "side_r_leg_l_lower",
+    "at": [
+     -44.928,
+     -208.384
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_seat_l",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_leg_r_upper",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_leg_r_lower",
+    "parent": "side_r_leg_r_upper",
+    "at": [
+     -12.032,
+     -694.272
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_foot_r",
+    "parent": "side_r_leg_r_lower",
+    "at": [
+     -44.928,
+     -208.384
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_seat_r",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_arm_l_upper",
+    "parent": "side_r_shoulders",
+    "at": [
+     -5.7,
+     -1737.484
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_arm_l_lower",
+    "parent": "side_r_arm_l_upper",
+    "at": [
+     -34.1,
+     -1440.284
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_hand_l_y",
+    "parent": "side_r_arm_l_lower",
+    "at": [
+     -1000029.5,
+     -1142.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_hand_l",
+    "parent": "side_r_hand_l_y",
+    "at": [
+     -29.5,
+     -1142.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_arm_r_upper",
+    "parent": "side_r_shoulders",
+    "at": [
+     -19.7,
+     -1733.484
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_arm_r_lower",
+    "parent": "side_r_arm_r_upper",
+    "at": [
+     -48.1,
+     -1436.284
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_hand_r_y",
+    "parent": "side_r_arm_r_lower",
+    "at": [
+     -1000043.5,
+     -1138.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_r_hand_r",
+    "parent": "side_r_hand_r_y",
+    "at": [
+     -43.5,
+     -1138.984
+    ],
+    "angle": 0,
+    "length": 0
+   },
+   {
+    "id": "side_l_pelvis",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_spine_1",
+    "parent": "side_l_pelvis",
+    "at": [
+     0.985,
+     -1204.734
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_spine_2",
+    "parent": "side_l_spine_1",
+    "at": [
+     3.546,
+     -1357.484
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_spine_3",
+    "parent": "side_l_spine_2",
+    "at": [
+     6.107,
+     -1510.234
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_spine_4",
+    "parent": "side_l_spine_3",
+    "at": [
+     8.668,
+     -1662.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_shoulders",
+    "parent": "side_l_spine_4",
+    "at": [
+     19.7,
+     -1733.484
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_head",
+    "parent": "side_l_shoulders",
+    "at": [
+     -14.9,
+     -1883.584
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_leg_l_upper",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_leg_l_lower",
+    "parent": "side_l_leg_l_upper",
+    "at": [
+     12.032,
+     -694.272
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_foot_l",
+    "parent": "side_l_leg_l_lower",
+    "at": [
+     44.928,
+     -208.384
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_seat_l",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_leg_r_upper",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_leg_r_lower",
+    "parent": "side_l_leg_r_upper",
+    "at": [
+     12.032,
+     -694.272
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_foot_r",
+    "parent": "side_l_leg_r_lower",
+    "at": [
+     44.928,
+     -208.384
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_seat_r",
+    "parent": "root",
+    "at": [
+     0.0,
+     -1145.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_arm_l_upper",
+    "parent": "side_l_shoulders",
+    "at": [
+     5.7,
+     -1737.484
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_arm_l_lower",
+    "parent": "side_l_arm_l_upper",
+    "at": [
+     34.1,
+     -1440.284
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_hand_l_y",
+    "parent": "side_l_arm_l_lower",
+    "at": [
+     1000029.5,
+     -1142.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_hand_l",
+    "parent": "side_l_hand_l_y",
+    "at": [
+     29.5,
+     -1142.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_arm_r_upper",
+    "parent": "side_l_shoulders",
+    "at": [
+     19.7,
+     -1733.484
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_arm_r_lower",
+    "parent": "side_l_arm_r_upper",
+    "at": [
+     48.1,
+     -1436.284
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_hand_r_y",
+    "parent": "side_l_arm_r_lower",
+    "at": [
+     1000043.5,
+     -1138.984
+    ],
+    "angle": -180,
+    "length": 0
+   },
+   {
+    "id": "side_l_hand_r",
+    "parent": "side_l_hand_r_y",
+    "at": [
+     43.5,
+     -1138.984
+    ],
+    "angle": -180,
+    "length": 0
+   }
+  ],
+  "sockets": [
+   {
+    "id": "side_r_hand_l",
+    "bone": "side_r_hand_l",
+    "at": [
+     -29.5,
+     -1052.984
+    ]
+   },
+   {
+    "id": "side_r_hand_r",
+    "bone": "side_r_hand_r",
+    "at": [
+     -43.5,
+     -1048.984
+    ]
+   },
+   {
+    "id": "side_l_hand_l",
+    "bone": "side_l_hand_l",
+    "at": [
+     29.5,
+     -1052.984
+    ]
+   },
+   {
+    "id": "side_l_hand_r",
+    "bone": "side_l_hand_r",
+    "at": [
+     43.5,
+     -1048.984
+    ]
+   }
+  ],
+  "contacts": [
+   {
+    "id": "side_r_heel_l",
+    "bone": "side_r_foot_l",
+    "at": [
+     -133.376,
+     -3.584
+    ]
+   },
+   {
+    "id": "side_r_ball_l",
+    "bone": "side_r_foot_l",
+    "at": [
+     133.12,
+     0.0
+    ]
+   },
+   {
+    "id": "side_r_toe_l",
+    "bone": "side_r_foot_l",
+    "at": [
+     235.904,
+     -7.168
+    ]
+   },
+   {
+    "id": "side_r_heel_r",
+    "bone": "side_r_foot_r",
+    "at": [
+     -133.376,
+     -3.584
+    ]
+   },
+   {
+    "id": "side_r_ball_r",
+    "bone": "side_r_foot_r",
+    "at": [
+     133.12,
+     0.0
+    ]
+   },
+   {
+    "id": "side_r_toe_r",
+    "bone": "side_r_foot_r",
+    "at": [
+     235.904,
+     -7.168
+    ]
+   },
+   {
+    "id": "side_l_heel_l",
+    "bone": "side_l_foot_l",
+    "at": [
+     133.376,
+     -3.584
+    ]
+   },
+   {
+    "id": "side_l_ball_l",
+    "bone": "side_l_foot_l",
+    "at": [
+     -133.12,
+     0.0
+    ]
+   },
+   {
+    "id": "side_l_toe_l",
+    "bone": "side_l_foot_l",
+    "at": [
+     -235.904,
+     -7.168
+    ]
+   },
+   {
+    "id": "side_l_heel_r",
+    "bone": "side_l_foot_r",
+    "at": [
+     133.376,
+     -3.584
+    ]
+   },
+   {
+    "id": "side_l_ball_r",
+    "bone": "side_l_foot_r",
+    "at": [
+     -133.12,
+     0.0
+    ]
+   },
+   {
+    "id": "side_l_toe_r",
+    "bone": "side_l_foot_r",
+    "at": [
+     -235.904,
+     -7.168
+    ]
+   }
+  ]
+ },
+ "controls": [
+  {
+   "channel": "breath",
+   "range": [
+    -1,
+    1
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "morph",
+     "morph": "breath_m1_1",
+     "from": -1,
+     "to": 1
+    }
+   ]
+  },
+  {
+   "channel": "x_shoulders",
+   "range": [
+    -1,
+    1.5
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "morph",
+     "morph": "x_shoulders_m1_1p5",
+     "from": -1,
+     "to": 1.5
+    }
+   ]
+  },
+  {
+   "channel": "spine_bend",
+   "range": [
+    -40,
+    100
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_pelvis",
+     "degPerUnit": 0.74
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_spine_1",
+     "degPerUnit": 0.015049
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_spine_2",
+     "degPerUnit": 0.19908
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_spine_3",
+     "degPerUnit": 0.273042
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_spine_4",
+     "degPerUnit": 0.129781
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_shoulders",
+     "degPerUnit": -0.356951
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_seat_l",
+     "degPerUnit": 0.37
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_seat_r",
+     "degPerUnit": 0.37
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_pelvis",
+     "degPerUnit": -0.74
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_spine_1",
+     "degPerUnit": -0.015049
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_spine_2",
+     "degPerUnit": -0.19908
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_spine_3",
+     "degPerUnit": -0.273042
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_spine_4",
+     "degPerUnit": -0.129781
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_shoulders",
+     "degPerUnit": 0.356951
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_seat_l",
+     "degPerUnit": -0.37
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_seat_r",
+     "degPerUnit": -0.37
+    }
+   ]
+  },
+  {
+   "channel": "head_pitch",
+   "range": [
+    -60,
+    60
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_head",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_head",
+     "degPerUnit": -1.0
+    }
+   ]
+  },
+  {
+   "channel": "x_squeeze",
+   "range": [
+    0.3,
+    1.01
+   ],
+   "rest": 1.0,
+   "drives": [
+    {
+     "kind": "morph",
+     "morph": "x_squeeze_0p3_1p01",
+     "from": 0.3,
+     "to": 1.01
+    }
+   ]
+  },
+  {
+   "channel": "leg_l_upper",
+   "range": [
+    -130,
+    160
+   ],
+   "rest": -1.5257948636271625,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_leg_l_upper",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_foot_l",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_seat_l",
+     "degPerUnit": -0.5
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_leg_r_upper",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_foot_r",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_seat_r",
+     "degPerUnit": 0.5
+    }
+   ]
+  },
+  {
+   "channel": "leg_l_lower",
+   "range": [
+    -30,
+    175
+   ],
+   "rest": 2.3473818430043254,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_leg_l_lower",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_foot_l",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_leg_r_lower",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_foot_r",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "ankle_l",
+   "range": [
+    -130,
+    130
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_foot_l",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_foot_r",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "arm_l_upper",
+   "range": [
+    -700,
+    700
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_arm_l_upper",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_arm_r_upper",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "arm_l_lower",
+   "range": [
+    -350,
+    350
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_arm_l_lower",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_arm_r_lower",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "wrist_l_bend",
+   "range": [
+    -100,
+    100
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_hand_l",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_hand_r",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "x_fore_l_len",
+   "range": [
+    0.25,
+    1.01
+   ],
+   "rest": 1.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_hand_l_y",
+     "degPerUnit": 0.0170340352
+    },
+    {
+     "kind": "morph",
+     "morph": "x_fore_l_len_0p25_1p01",
+     "from": 0.25,
+     "to": 1.01
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_hand_r_y",
+     "degPerUnit": -0.0170340352
+    }
+   ]
+  },
+  {
+   "channel": "x_side_hand_l",
+   "range": [
+    0,
+    4
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_relaxed",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_grip",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_grip",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_fist",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_fist",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_point",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_point",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_l_open",
+     "from": 3.495,
+     "to": 3.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_relaxed",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_grip",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_grip",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_fist",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_fist",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_point",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_point",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_r_open",
+     "from": 3.495,
+     "to": 3.505
+    }
+   ]
+  },
+  {
+   "channel": "leg_r_upper",
+   "range": [
+    -130,
+    160
+   ],
+   "rest": -1.5257948636271625,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_leg_r_upper",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_foot_r",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_seat_r",
+     "degPerUnit": -0.5
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_leg_l_upper",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_foot_l",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_seat_l",
+     "degPerUnit": 0.5
+    }
+   ]
+  },
+  {
+   "channel": "leg_r_lower",
+   "range": [
+    -30,
+    175
+   ],
+   "rest": 2.3473818430043254,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_leg_r_lower",
+     "degPerUnit": 1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_r_foot_r",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_leg_l_lower",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_foot_l",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "ankle_r",
+   "range": [
+    -130,
+    130
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_foot_r",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_foot_l",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "arm_r_upper",
+   "range": [
+    -700,
+    700
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_arm_r_upper",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_arm_l_upper",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "arm_r_lower",
+   "range": [
+    -350,
+    350
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_arm_r_lower",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_arm_l_lower",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "wrist_r_bend",
+   "range": [
+    -100,
+    100
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_hand_r",
+     "degPerUnit": -1.0
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_hand_l",
+     "degPerUnit": 1.0
+    }
+   ]
+  },
+  {
+   "channel": "x_fore_r_len",
+   "range": [
+    0.25,
+    1.01
+   ],
+   "rest": 1.0,
+   "drives": [
+    {
+     "kind": "bone",
+     "bone": "side_r_hand_r_y",
+     "degPerUnit": 0.0170340352
+    },
+    {
+     "kind": "morph",
+     "morph": "x_fore_r_len_0p25_1p01",
+     "from": 0.25,
+     "to": 1.01
+    },
+    {
+     "kind": "bone",
+     "bone": "side_l_hand_l_y",
+     "degPerUnit": -0.0170340352
+    }
+   ]
+  },
+  {
+   "channel": "x_side_hand_r",
+   "range": [
+    0,
+    4
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_relaxed",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_grip",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_grip",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_fist",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_fist",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_point",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_point",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_arm_r_open",
+     "from": 3.495,
+     "to": 3.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_relaxed",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_grip",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_grip",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_fist",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_fist",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_point",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_point",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_arm_l_open",
+     "from": 3.495,
+     "to": 3.505
+    }
+   ]
+  },
+  {
+   "channel": "x_side_up",
+   "range": [
+    -1,
+    4
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "opacity",
+     "part": "side_r_up_neutral",
+     "from": -0.505,
+     "to": -0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_neutral",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_smile",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_smile",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_sad",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_sad",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_angry",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_angry",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_up_surprised",
+     "from": 3.495,
+     "to": 3.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_neutral",
+     "from": -0.505,
+     "to": -0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_neutral",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_smile",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_smile",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_sad",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_sad",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_angry",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_angry",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_up_surprised",
+     "from": 3.495,
+     "to": 3.505
+    }
+   ]
+  },
+  {
+   "channel": "x_side_low",
+   "range": [
+    -1,
+    7
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "opacity",
+     "part": "side_r_low_neutral",
+     "from": -0.505,
+     "to": -0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_neutral",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_smile",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_smile",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_talk",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_talk",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_ah",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_ah",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_o",
+     "from": 3.495,
+     "to": 3.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_o",
+     "from": 4.505,
+     "to": 4.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_sad",
+     "from": 4.495,
+     "to": 4.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_sad",
+     "from": 5.505,
+     "to": 5.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_angry",
+     "from": 5.495,
+     "to": 5.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_angry",
+     "from": 6.505,
+     "to": 6.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_low_surprised",
+     "from": 6.495,
+     "to": 6.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_neutral",
+     "from": -0.505,
+     "to": -0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_neutral",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_smile",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_smile",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_talk",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_talk",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_ah",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_ah",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_o",
+     "from": 3.495,
+     "to": 3.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_o",
+     "from": 4.505,
+     "to": 4.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_sad",
+     "from": 4.495,
+     "to": 4.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_sad",
+     "from": 5.505,
+     "to": 5.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_angry",
+     "from": 5.495,
+     "to": 5.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_angry",
+     "from": 6.505,
+     "to": 6.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_low_surprised",
+     "from": 6.495,
+     "to": 6.505
+    }
+   ]
+  },
+  {
+   "channel": "x_side_shut",
+   "range": [
+    -1,
+    4
+   ],
+   "rest": 0.0,
+   "drives": [
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_neutral",
+     "from": -0.505,
+     "to": -0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_neutral",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_smile",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_smile",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_sad",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_sad",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_angry",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_angry",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_r_shut_surprised",
+     "from": 3.495,
+     "to": 3.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_neutral",
+     "from": -0.505,
+     "to": -0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_neutral",
+     "from": 0.505,
+     "to": 0.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_smile",
+     "from": 0.495,
+     "to": 0.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_smile",
+     "from": 1.505,
+     "to": 1.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_sad",
+     "from": 1.495,
+     "to": 1.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_sad",
+     "from": 2.505,
+     "to": 2.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_angry",
+     "from": 2.495,
+     "to": 2.505
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_angry",
+     "from": 3.505,
+     "to": 3.495
+    },
+    {
+     "kind": "opacity",
+     "part": "side_l_shut_surprised",
+     "from": 3.495,
+     "to": 3.505
+    }
+   ]
+  }
+ ],
+ "views": {
+  "body": {
+   "yawChannel": "body_yaw",
+   "views": [
+    {
+     "id": "side_l",
+     "yaw": [
+      -180.0,
+      -0.0
+     ],
+     "pitch": [
+      -90,
+      90
+     ],
+     "center": {
+      "yaw": -90.0,
+      "pitch": 0
+     },
+     "parts": [
+      "side_l_leg_l",
+      "side_l_leg_r",
+      "side_l_arm_l_relaxed",
+      "side_l_arm_l_grip",
+      "side_l_arm_l_fist",
+      "side_l_arm_l_point",
+      "side_l_arm_l_open",
+      "side_l_arm_r_relaxed",
+      "side_l_arm_r_grip",
+      "side_l_arm_r_fist",
+      "side_l_arm_r_point",
+      "side_l_arm_r_open",
+      "side_l_body",
+      "side_l_up_neutral",
+      "side_l_shut_neutral",
+      "side_l_up_smile",
+      "side_l_shut_smile",
+      "side_l_up_sad",
+      "side_l_shut_sad",
+      "side_l_up_angry",
+      "side_l_shut_angry",
+      "side_l_up_surprised",
+      "side_l_shut_surprised",
+      "side_l_low_neutral",
+      "side_l_low_smile",
+      "side_l_low_talk",
+      "side_l_low_ah",
+      "side_l_low_o",
+      "side_l_low_sad",
+      "side_l_low_angry",
+      "side_l_low_surprised"
+     ],
+     "blend": 0
+    },
+    {
+     "id": "side_r",
+     "yaw": [
+      0.0,
+      180.0
+     ],
+     "pitch": [
+      -90,
+      90
+     ],
+     "center": {
+      "yaw": 90.0,
+      "pitch": 0
+     },
+     "parts": [
+      "side_r_leg_l",
+      "side_r_leg_r",
+      "side_r_arm_l_relaxed",
+      "side_r_arm_l_grip",
+      "side_r_arm_l_fist",
+      "side_r_arm_l_point",
+      "side_r_arm_l_open",
+      "side_r_arm_r_relaxed",
+      "side_r_arm_r_grip",
+      "side_r_arm_r_fist",
+      "side_r_arm_r_point",
+      "side_r_arm_r_open",
+      "side_r_body",
+      "side_r_up_neutral",
+      "side_r_shut_neutral",
+      "side_r_up_smile",
+      "side_r_shut_smile",
+      "side_r_up_sad",
+      "side_r_shut_sad",
+      "side_r_up_angry",
+      "side_r_shut_angry",
+      "side_r_up_surprised",
+      "side_r_shut_surprised",
+      "side_r_low_neutral",
+      "side_r_low_smile",
+      "side_r_low_talk",
+      "side_r_low_ah",
+      "side_r_low_o",
+      "side_r_low_sad",
+      "side_r_low_angry",
+      "side_r_low_surprised"
+     ],
+     "blend": 0
+    }
+   ]
+  }
+ },
+ "face": {
+  "aus": [],
+  "visemes": []
+ },
+ "eyes": [],
+ "hands": [],
+ "wardrobe": [],
+ "capabilities": {
+  "channels": [
+   "breath",
+   "x_shoulders",
+   "spine_bend",
+   "head_pitch",
+   "x_squeeze",
+   "leg_l_upper",
+   "leg_l_lower",
+   "ankle_l",
+   "arm_l_upper",
+   "arm_l_lower",
+   "wrist_l_bend",
+   "x_fore_l_len",
+   "x_side_hand_l",
+   "leg_r_upper",
+   "leg_r_lower",
+   "ankle_r",
+   "arm_r_upper",
+   "arm_r_lower",
+   "wrist_r_bend",
+   "x_fore_r_len",
+   "x_side_hand_r",
+   "x_side_up",
+   "x_side_low",
+   "x_side_shut",
+   "body_yaw"
+  ],
+  "views": {
+   "body": [
+    "side_l",
+    "side_r"
+   ]
+  },
+  "face": {
+   "aus": [],
+   "visemes": [],
+   "blink": false,
+   "gaze": false,
+   "jaw": false
+  },
+  "hands": {
+   "fingers": false
+  },
+  "locomotion": [],
+  "interactions": [],
+  "wardrobe": [],
+  "lod": [
+   "medium"
+  ],
+  "evidence": []
+ },
+ "files": [
+  {
+   "path": "parts/side_r.json",
+   "sha256": "2c6e1cdbe98ec7555e0d8300b1a2fd7d44c5b936c88c0dffa99f01bb9e565511",
+   "bytes": 535168,
+   "media": "application/json",
+   "role": "parts"
+  },
+  {
+   "path": "parts/side_l.json",
+   "sha256": "acb0d846914b40b17a47505ddaf00441d597d6ee4d89d3322ea922e19269c4ec",
+   "bytes": 537671,
+   "media": "application/json",
+   "role": "parts"
+  },
+  {
+   "path": "textures/side_r_arm_l_fist.png",
+   "sha256": "d95e93477e6a8531168eb021dd0ed832c633d51bbbbee424234f934473a2e003",
+   "bytes": 103598,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_l_grip.png",
+   "sha256": "72e8647d94e340a4a420561a9d11098cc40952c8ff9182e3ebce3c3104b03784",
+   "bytes": 119877,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_l_open.png",
+   "sha256": "df98372ebe8072ef60979cf078af95398d56e668e42771e87747825c6e95aa91",
+   "bytes": 130886,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_l_point.png",
+   "sha256": "823591dc66996babcabd7a61c699c0c753bb01563375f20c70bc1a9cfc026799",
+   "bytes": 108175,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_l_relaxed.png",
+   "sha256": "20a2f446372535c0672090c1978fb6520a0c3c712da540d190b4246127723074",
+   "bytes": 102923,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_r_fist.png",
+   "sha256": "321b77780662c4bb498b88f1b693968e14f91f3d6e67bbc74e8cecd45628c03e",
+   "bytes": 107419,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_r_grip.png",
+   "sha256": "91ce75f3e3e3456e370471aba372c4874d65523cd4d1988c07604d0330d768d7",
+   "bytes": 123432,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_r_open.png",
+   "sha256": "f718bec02af92dd3a20f5c2b38fa2d648f2cdf3788d406398c1d7b52644cb701",
+   "bytes": 134259,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_r_point.png",
+   "sha256": "1365ff27f789617cd9776b8cc268d55c777b592bc8bfd4c63d02f1d1810d3e39",
+   "bytes": 111149,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_arm_r_relaxed.png",
+   "sha256": "6557cb5a986a8938ff4e8689632bda0044c05f0c5ecc74629ef603312d1521b3",
+   "bytes": 106405,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_body.png",
+   "sha256": "fb4fd3d3f18e0d7150ecb8ee86cc58be8f33b93ddfa475b4358786e98ec0a053",
+   "bytes": 106956,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_leg_l.png",
+   "sha256": "d5adefe92aba4068daeb9ac457c74b69dab573bb9c9adc0a83b6c82429e3c170",
+   "bytes": 144427,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_leg_r.png",
+   "sha256": "fe4e2e40ac7800462e530032357176bec40a8388696ab050ae1ae496f598bb98",
+   "bytes": 152727,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_ah.png",
+   "sha256": "da5d02b31e5e0c2a2c9dfcd50069855e293fd62c61f98c020071b13dc7a656c1",
+   "bytes": 45492,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_angry.png",
+   "sha256": "a575bc3a1c01a6ec69939df0125ee794f979a8961f99b2dfd15776d63ed661f1",
+   "bytes": 43483,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_neutral.png",
+   "sha256": "f82edd39b5adcb88c33a7d96c790501deae6179e71e672a68ee375175d60dade",
+   "bytes": 43406,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_o.png",
+   "sha256": "9036a63539af1633b8a2f7c1f6a61e90873c3412f17cd31afe37358a04c2271f",
+   "bytes": 44074,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_sad.png",
+   "sha256": "07eddfe9251937de793924c9e08279e10b19859074b23666ce4ab6cf22288251",
+   "bytes": 43667,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_smile.png",
+   "sha256": "768f543b879365f176c12e996e20c3f38c38190381c4be400689ac903af8c03e",
+   "bytes": 43795,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_surprised.png",
+   "sha256": "89acb3a53dea50411dc6ae35d588983e2197f219cba008854a17b17af7a46a6e",
+   "bytes": 44223,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_low_talk.png",
+   "sha256": "93a48ff86c59e293e1ac7a154683a8e5474ecce7d262bc5bac20126f8a518e53",
+   "bytes": 44366,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_shut_angry.png",
+   "sha256": "8e953dc08671553d91a8533e3a51a52bea0d8bf8bebe014624734518be9147f9",
+   "bytes": 4212,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_shut_neutral.png",
+   "sha256": "e420d6c84fcf552bc11605eb91ad4421f0f419c8a02d742b8d1b360f3ff6cd56",
+   "bytes": 3957,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_shut_sad.png",
+   "sha256": "ea27a666c7a8af6c5b82c9aa09b5cff395ff024b15bc5cef8ee3731ee491c435",
+   "bytes": 4170,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_shut_smile.png",
+   "sha256": "ca02bd7c792b889daa5eb3fa2f2f38e348257d801a53d18d2ec1a3ede77aede2",
+   "bytes": 4082,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_shut_surprised.png",
+   "sha256": "84ef573dfbbe7b38b5188a7f6308f5fdadfeb8c5cb9f30f00a16bc3eda572777",
+   "bytes": 5320,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_up_angry.png",
+   "sha256": "43272eb673fc3e5922b2c2ce559fe1cef6bf8ef81ba3f675a9f66ba6ef94414f",
+   "bytes": 104601,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_up_neutral.png",
+   "sha256": "b6d08738887508271762004c2f6b2292c1d6222151cfacf16d8aecbfd33548cf",
+   "bytes": 105711,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_up_sad.png",
+   "sha256": "2ec4bde44ea88d236e6fd7980f63b9d8c0ccec0ef6ac02410e93423c7fbe4f01",
+   "bytes": 105595,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_up_smile.png",
+   "sha256": "71493ffbcff65b3eeb6db6b8b5a231c48290dc26173cf2d11f6d1da7f0e04e72",
+   "bytes": 106014,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "textures/side_r_up_surprised.png",
+   "sha256": "902cc53360bef07ea7f55dbd22fd34033e6d8b94365ed555c2c665f575a45a8d",
+   "bytes": 106391,
+   "media": "image/png",
+   "role": "texture"
+  },
+  {
+   "path": "reports/look.json",
+   "sha256": "7433ccdc41626fdb99b32c6fa0397d994db968a489f4e8dcea01b024500d1bf2",
+   "bytes": 490,
+   "media": "application/json",
+   "role": "report"
+  }
+ ],
+ "provenance": {
+  "origin": "builder",
+  "tool": "rt/build.py"
+ },
+ "license": "LicenseRef-Erkasa-Original",
+ "approval": {
+  "status": "approved",
+  "by": "Product Owner (Ergi Kasa)",
+  "at": "2026-12-26T03:44:00+01:00",
+  "note": "Approved from the sheet fleta_e_mires and the short with Arta."
+ }
+}

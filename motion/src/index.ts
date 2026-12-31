@@ -14,3 +14,4 @@ export { MoveError, beyondPoses, invent, moveSchema, moveSystem, type Invented, 
 export { toTracks, type Control, type Lost, type Placing, type Sampled } from "./tracks.ts";
 export { armSeen, drawAll, drawn, faces, type Drawn, type Look } from "./drawn.ts";
 export { cameraOf, toFilm, wordsOf, type ActedCast, type ActedShort, type Stage as PlaceStage } from "./film.ts";
+export * as contact from "./contact/index.ts";

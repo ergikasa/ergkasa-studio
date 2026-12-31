@@ -1,0 +1,33 @@
+{
+ "approved": false,
+ "program": {
+  "schema": "erkasa.interaction-program/1",
+  "name": "split a log",
+  "effect": "the log is in two",
+  "stages": [
+   { "id": "aim", "keep": [ ["hand_far", "hold", "axe.end"], ["hand_near", "hold", "axe.middle"] ], "look": "log" },
+   { "id": "split", "keep": [ ["hand_far", "hold", "axe.end"], ["hand_near", "hold", "axe.middle"] ], "do": ["axe.edge", "hit", "log"], "times": 3, "effort": "heavy" },
+   { "id": "done", "keep": [ ["hand_far", "hold", "axe.end"], ["hand_near", "hold", "axe.middle"] ], "look": "log" }
+  ]
+ },
+ "world": {
+  "things": [
+   {
+    "id": "axe",
+    "at": [-0.4, 1, 20],
+    "mass": 0.05,
+    "carried": true,
+    "rest": -30,
+    "has": {
+     "end": { "at": [0, -0.22], "dir": 90 },
+     "middle": { "at": [0, 0.1], "dir": 90 },
+     "edge": { "at": [0.09, 0.5], "dir": 0 }
+    }
+   }
+  ],
+  "places": [
+   { "id": "log", "at": [0, 0.42], "dir": 90 }
+  ]
+ },
+ "stands": [0.6, 0.75, 0.9, 1.05]
+}

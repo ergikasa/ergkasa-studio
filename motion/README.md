@@ -163,3 +163,27 @@ pnpm --filter @erkasa/stager short <name> <acted.json> <root> library/places/par
 ```
 
 The stager (`stager/src/short.ts`) puts place, shadows, people, camera (`framing.ts`) and captions (`phrases.ts`) into a Render Package. The Gate checks it, and the film engine draws the characters with their Runtime (`film/src/package/character.ts`), in flat scenes only. The Gate refuses a character or a place that is not approved, and that is how it stays. Places: the park and the living room as drawings, the bedroom as a picture (`library/places/build.py`); things: phone, notebook, open notebook, pencil (`library/things/build.py`). The thumb over a thing and the cloth over a hand in its pocket are cut out of the character's own drawing and come with its package (`reports/look.json`, `front.hold`).
+
+## The body and the things of the world (`src/contact/`)
+
+An interaction is **data**, not an animation: which hand holds what, which part of a thing has which relation to what, stage after stage (`library/programs/*.json`, `erkasa.interaction-program/1`). No angles, no coordinates of the body, no seconds.
+
+- `program.ts`: the closed list of relations (`hold`, `rest`, `touch`, `slide`, `roll`, `turn`, `insert`, `hit`, `above`, `level`, `pour`), `check` (refuses a wrong program with a reason) and `plan` (tries places to stand, lays the program out in time, keeps the calmest solution, refuses with `OUT_OF_REACH`).
+- `solve.ts`: hips, trunk, both feet, both hands and all things are solved together for the whole action (least squares over all frames). It does not know what the action is. Contacts first, then the limits of the joints, balance, calm.
+- `act.ts`: the solution as channels for the Character Runtime; the eyes go ahead of the hand, effort shows in the face.
+
+General rules that every program gets: heavy things are lifted over the head before a blow, low work is reached with the back and not only with the knees, the hands pass in front of the body, what lies on a thing is kept level on the way.
+
+`paint_wall`, `drive_chair_leg` and `dig_hole` were used to build the solver. `split_log`, `water_plant` and `saw_log` were written afterwards, only as programs: all three were solved at once, but `split_log` looked wrong until the first two rules above existed. **A small miss in numbers does not mean that it looks right; somebody has to look.**
+
+**Walking** (`walk.ts`) is contacts with the ground: a stage with `go: "axe.middle"` walks to where that can be worked on. Steps, tools and work are solved as one movement, so the hand reaches while the last step lands. The distance is chosen for every place alone. A thing that was put on (`rest`) or into (`insert`) something stays there when the hand has left. `scene_split_wood` and `scene_water_plant` are whole scenes: in, take, work, put away, out. With the heel up the stiff shoe stands on its tip, not on the ball (changed for the older programs too).
+
+Limits: side view only; the way goes forward only, nobody turns around; hands have three drawings; the pictures of the worlds are not part of this package; no program has been approved (`approved: false`); programs were written by hand, not yet by a language model. A plan takes 4 to 13 s, a whole scene of 20 s about 20 s.
+
+### From a sentence (`src/contact/write.ts`)
+
+`contact.write(ask, "Nora fshin dyshemenë me fshesë.", { nora: body })` asks a language model which things there are (pieces, sizes in centimetres, where they are held and where they work) and what touches what, stage by stage. The model never describes the body. Its answer is checked in three steps: the form; the logic a stage hand would notice (nothing is let go in the air, a hand is empty before it takes the next thing, nobody walks back, what is high and thin does not stand alone, what lies has its middle on something); and a real plan for every body. What is wrong goes back with the reason, at most twice. Sitting, kneeling, climbing, a second person and the like are refused before the model is asked. The result (`erkasa.action/1`) is never approved here.
+
+`tools/action-picture.ts` draws the described things and a plain set in the style of the characters; `tools/action.ts` makes a film from one sentence with the model of the studio. From the root: `pnpm action "Mira fshin dyshemenë me fshesë."` (needs `ANTHROPIC_API_KEY` in `.env` and FFmpeg), or without a key `pnpm action --answer motion/test/actions/book2.json "Mira vendos librin në raft."`. The result lies in `storage/actions/`. `demo/mira` is the approved `chr_mira@1`.
+
+First trial (2026-12-31), six sentences written before the answers: a nail in the wall, a broom, a soup, a book on a shelf, a cart, sitting down. The last two are refused with a reason. Of the four others two were solved at once; the other two were stopped by a fault of the solver (a tool that came from above jumped onto its face), not of the answer. After looking, the rules about falling over, going in and out from above and a solid floor were added; with them three of four needed a second answer. **The part of the model was played by Claude, who also wrote the engine: how often a real model succeeds is not known.** `test/actions/` holds the answers.

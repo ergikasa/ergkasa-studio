@@ -1,0 +1,718 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Nora merr fshesën pranë komodinës, i mbledh papastërtitë nga dyshemeja, e mbështet fshesën dhe del.",
+ "title": "Nora fshin",
+ "setting": {
+  "where": "indoors",
+  "back": "#d8c9ae",
+  "ground": "#a5734a",
+  "light": "day"
+ },
+ "mood": "glad",
+ "things": [
+  {
+   "id": "broom",
+   "what": "fshesë",
+   "fixed": false,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": -7,
+   "carry": 12,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       10
+      ],
+      [
+       0,
+       138
+      ]
+     ],
+     "thick": 3,
+     "colour": "#c99a5e",
+     "front": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -5,
+       15
+      ],
+      [
+       5,
+       15
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       -15,
+       0
+      ]
+     ],
+     "thick": 0,
+     "colour": "#d9b45a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -6,
+       13
+      ],
+      [
+       6,
+       19
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a4453a",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "upper",
+     "at": [
+      0,
+      122
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "lower",
+     "at": [
+      0,
+      84
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "brush",
+     "at": [
+      0,
+      0
+     ],
+     "dir": -25,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "end",
+     "at": [
+      0,
+      0
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "chest",
+   "what": "komodinë",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 14,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       70,
+       78
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8f6a48",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -3,
+       78
+      ],
+      [
+       73,
+       84
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b58a5c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       44
+      ],
+      [
+       64,
+       72
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a27a52",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       10
+      ],
+      [
+       64,
+       38
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a27a52",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       35,
+       58
+      ]
+     ],
+     "thick": 2.2,
+     "colour": "#e7b94d",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       35,
+       24
+      ]
+     ],
+     "thick": 2.2,
+     "colour": "#e7b94d",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      35,
+      84
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "dust",
+   "what": "pluhur dhe letra",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 95,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "round",
+     "points": [
+      [
+       6,
+       2
+      ]
+     ],
+     "thick": 2.2,
+     "colour": "#6b5a4a",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       17,
+       1
+      ]
+     ],
+     "thick": 1.4,
+     "colour": "#8d7a66",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       27,
+       3
+      ]
+     ],
+     "thick": 2.6,
+     "colour": "#e9e2d0",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       38,
+       1
+      ]
+     ],
+     "thick": 1.6,
+     "colour": "#6b5a4a",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       49,
+       2
+      ]
+     ],
+     "thick": 2.2,
+     "colour": "#7a6856",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       60,
+       1
+      ]
+     ],
+     "thick": 1.5,
+     "colour": "#e9e2d0",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       68,
+       3
+      ]
+     ],
+     "thick": 2,
+     "colour": "#8d7a66",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "floor",
+     "at": [
+      0,
+      0
+     ],
+     "dir": 90,
+     "to": [
+      70,
+      0
+     ],
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": {
+    "stage": "fshin",
+    "parts": [
+     {
+      "shape": "round",
+      "points": [
+       [
+        70,
+        2
+       ]
+      ],
+      "thick": 2.2,
+      "colour": "#6b5a4a",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        73,
+        1
+       ]
+      ],
+      "thick": 1.4,
+      "colour": "#8d7a66",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        76,
+        4
+       ]
+      ],
+      "thick": 2.6,
+      "colour": "#e9e2d0",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        74,
+        6
+       ]
+      ],
+      "thick": 1.6,
+      "colour": "#6b5a4a",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        79,
+        2
+       ]
+      ],
+      "thick": 2.2,
+      "colour": "#7a6856",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        82,
+        1
+       ]
+      ],
+      "thick": 1.5,
+      "colour": "#e9e2d0",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        78,
+        6
+       ]
+      ],
+      "thick": 2,
+      "colour": "#8d7a66",
+      "front": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "wall",
+   "what": "kolltuk",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 70,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       80,
+       45
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a4574a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       62,
+       0
+      ],
+      [
+       84,
+       95
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b5675a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -6,
+       0
+      ],
+      [
+       8,
+       60
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b5675a",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "arm",
+     "at": [
+      -10,
+      0
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te fshesa",
+   "go": "broom.lower",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "merr fshesën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "broom.lower"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "broom.upper"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "shkon te pluhuri",
+   "go": "dust.floor",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "broom.lower"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "broom.upper"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e ul fshesën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "broom.lower"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "broom.upper"
+    ]
+   ],
+   "reach": [
+    [
+     "broom.brush",
+     "touch",
+     "dust.floor"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "dust.floor"
+  },
+  {
+   "id": "fshin",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "broom.lower"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "broom.upper"
+    ]
+   ],
+   "reach": [],
+   "do": [
+    "broom.brush",
+    "slide",
+    "dust.floor"
+   ],
+   "times": 6,
+   "much": "full",
+   "effort": "light",
+   "look": "dust.floor"
+  },
+  {
+   "id": "shkon te kolltuku",
+   "go": "wall.arm",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "broom.lower"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "broom.upper"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e mbështet",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "broom.lower"
+    ],
+    [
+     "hand_far",
+     "hold",
+     "broom.upper"
+    ]
+   ],
+   "reach": [
+    [
+     "broom.end",
+     "rest",
+     "wall.arm"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e lë",
+   "go": "",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "dust.floor"
+  }
+ ],
+ "leaves": true,
+ "look": [
+  "e mban fshesën me dy duar",
+  "papastërtitë mblidhen",
+  "e lë fshesën"
+ ],
+ "cannot": []
+}

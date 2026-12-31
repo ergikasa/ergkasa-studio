@@ -1,0 +1,695 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Aldric merr lugën e madhe nga trungu, përzien supën në kazanin mbi zjarr dhe e lë lugën te trungu tjetër.",
+ "title": "Supa mbi zjarr",
+ "setting": {
+  "where": "outdoors",
+  "back": "#7f93b8",
+  "ground": "#6f7f4a",
+  "light": "evening"
+ },
+ "mood": "calm",
+ "things": [
+  {
+   "id": "stump",
+   "what": "trung",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       16,
+       52
+      ],
+      [
+       -16,
+       52
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8c6240",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -17,
+       49
+      ],
+      [
+       17,
+       54
+      ]
+     ],
+     "thick": 0,
+     "colour": "#d9b27c",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      54
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "ladle",
+   "what": "lugë e madhe",
+   "fixed": false,
+   "stands": "stump.top",
+   "gap": 0,
+   "foot": [
+    -1.5,
+    34
+   ],
+   "tilt": 88,
+   "carry": -25,
+   "kg": 0.4,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       64
+      ]
+     ],
+     "thick": 2.6,
+     "colour": "#c99a5e",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       0,
+       1
+      ]
+     ],
+     "thick": 6,
+     "colour": "#a9743f",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "grip",
+     "at": [
+      0,
+      54
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "spoon",
+     "at": [
+      0,
+      0
+     ],
+     "dir": -14,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "under",
+     "at": [
+      -1.5,
+      34
+     ],
+     "dir": 2,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "pot",
+   "what": "kazan mbi zjarr",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 80,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -34,
+       0
+      ],
+      [
+       0,
+       118
+      ]
+     ],
+     "thick": 3,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       34,
+       0
+      ],
+      [
+       0,
+       118
+      ]
+     ],
+     "thick": 3,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       118
+      ],
+      [
+       0,
+       84
+      ]
+     ],
+     "thick": 1.4,
+     "colour": "#4a4a4c",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -14,
+       2
+      ],
+      [
+       15,
+       7
+      ]
+     ],
+     "thick": 7,
+     "colour": "#7a5334",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       14,
+       2
+      ],
+      [
+       -15,
+       7
+      ]
+     ],
+     "thick": 7,
+     "colour": "#8c6240",
+     "front": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -15,
+       6
+      ],
+      [
+       -9,
+       24
+      ],
+      [
+       -4,
+       13
+      ],
+      [
+       1,
+       33
+      ],
+      [
+       6,
+       14
+      ],
+      [
+       11,
+       25
+      ],
+      [
+       16,
+       6
+      ]
+     ],
+     "thick": 0,
+     "colour": "#e98a34",
+     "front": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -8,
+       6
+      ],
+      [
+       -3,
+       18
+      ],
+      [
+       1,
+       11
+      ],
+      [
+       5,
+       20
+      ],
+      [
+       9,
+       6
+      ]
+     ],
+     "thick": 0,
+     "colour": "#f6cf5a",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -23,
+       70
+      ],
+      [
+       0,
+       86
+      ]
+     ],
+     "thick": 1.4,
+     "colour": "#4a4a4c",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       23,
+       70
+      ],
+      [
+       0,
+       86
+      ]
+     ],
+     "thick": 1.4,
+     "colour": "#4a4a4c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -22,
+       60
+      ],
+      [
+       22,
+       68
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b5703a",
+     "front": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       68
+      ],
+      [
+       24,
+       68
+      ],
+      [
+       22,
+       46
+      ],
+      [
+       14,
+       37
+      ],
+      [
+       -14,
+       37
+      ],
+      [
+       -22,
+       46
+      ]
+     ],
+     "thick": 0,
+     "colour": "#4b4e55",
+     "front": true
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -25,
+       68
+      ],
+      [
+       25,
+       68
+      ]
+     ],
+     "thick": 3.4,
+     "colour": "#5e626a",
+     "front": true
+    }
+   ],
+   "points": [
+    {
+     "name": "mouth",
+     "at": [
+      0,
+      72
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "soup",
+     "at": [
+      -12,
+      50
+     ],
+     "dir": 90,
+     "to": [
+      12,
+      50
+     ],
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "log",
+   "what": "trung tjetër",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 75,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -24,
+       0
+      ],
+      [
+       24,
+       0
+      ],
+      [
+       21,
+       56
+      ],
+      [
+       -21,
+       56
+      ]
+     ],
+     "thick": 0,
+     "colour": "#7a5334",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -22,
+       53
+      ],
+      [
+       22,
+       58
+      ]
+     ],
+     "thick": 0,
+     "colour": "#d9b27c",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      58
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te trungu",
+   "go": "stump.top",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "merr lugën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "shkon te zjarri",
+   "go": "pot.mouth",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e çon mbi kazan",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [
+    [
+     "ladle.spoon",
+     "above",
+     "pot.mouth"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "pot.mouth"
+  },
+  {
+   "id": "përzien",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [],
+   "do": [
+    "ladle.spoon",
+    "slide",
+    "pot.soup"
+   ],
+   "times": 8,
+   "much": "full",
+   "effort": "light",
+   "look": "pot.mouth"
+  },
+  {
+   "id": "nxjerr lugën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [
+    [
+     "ladle.spoon",
+     "above",
+     "pot.mouth"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "pot.mouth"
+  },
+  {
+   "id": "shkon te trungu tjetër",
+   "go": "log.top",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "lë lugën",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "ladle.grip"
+    ]
+   ],
+   "reach": [
+    [
+     "ladle.under",
+     "rest",
+     "log.top"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "shikon zjarrin",
+   "go": "",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "log.top"
+  }
+ ],
+ "leaves": true,
+ "look": [
+  "luga hyn në kazan nga sipër",
+  "përzien disa herë",
+  "e lë lugën"
+ ],
+ "cannot": []
+}
