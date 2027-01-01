@@ -1,0 +1,535 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Nora ulet në tavolinë, pi kafe me dy gllënjka, e lë filxhanin, ngrihet dhe del.",
+ "title": "Kafeja e mëngjesit",
+ "setting": {
+  "where": "indoors",
+  "back": "#e2d3b8",
+  "ground": "#a06e45",
+  "light": "day"
+ },
+ "mood": "glad",
+ "things": [
+  {
+   "id": "chair",
+   "what": "karrige",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       17,
+       0
+      ],
+      [
+       17,
+       42
+      ]
+     ],
+     "thick": 4,
+     "colour": "#8f5f3a",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -17,
+       0
+      ],
+      [
+       -17,
+       42
+      ]
+     ],
+     "thick": 4,
+     "colour": "#8f5f3a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -21,
+       41
+      ],
+      [
+       21,
+       46
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8f5f3a",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -18,
+       46
+      ],
+      [
+       -22,
+       92
+      ]
+     ],
+     "thick": 4.5,
+     "colour": "#8f5f3a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -17,
+       68
+      ],
+      [
+       -24,
+       88
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8f5f3a",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "seat",
+     "at": [
+      0,
+      46
+     ],
+     "dir": 0,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "table",
+   "what": "tavolinë",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 13,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -38.0,
+       0
+      ],
+      [
+       -38.0,
+       70
+      ]
+     ],
+     "thick": 5,
+     "colour": "#a9794e",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       38.0,
+       0
+      ],
+      [
+       38.0,
+       70
+      ]
+     ],
+     "thick": 5,
+     "colour": "#a9794e",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -43.0,
+       68
+      ],
+      [
+       43.0,
+       74
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a9794e",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       18,
+       74
+      ],
+      [
+       34,
+       77
+      ]
+     ],
+     "thick": 0,
+     "colour": "#f8efe0",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       24,
+       79
+      ]
+     ],
+     "thick": 3.2,
+     "colour": "#c98a4a",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "near",
+     "at": [
+      -22,
+      74
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "mid",
+     "at": [
+      -22,
+      74
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "cup",
+   "what": "filxhan",
+   "fixed": false,
+   "stands": "table.near",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 0.3,
+   "pours": "#7a4a2a",
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       -4.5,
+       0
+      ],
+      [
+       4.5,
+       10
+      ]
+     ],
+     "thick": 0,
+     "colour": "#f3e3c6",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -4.5,
+       8.2
+      ],
+      [
+       4.5,
+       10
+      ]
+     ],
+     "thick": 0,
+     "colour": "#c9835c",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -4.5,
+       8
+      ],
+      [
+       -8,
+       6.5
+      ]
+     ],
+     "thick": 1.6,
+     "colour": "#f3e3c6",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -8,
+       6.5
+      ],
+      [
+       -7,
+       2.5
+      ]
+     ],
+     "thick": 1.6,
+     "colour": "#f3e3c6",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -7,
+       2.5
+      ],
+      [
+       -4.5,
+       2
+      ]
+     ],
+     "thick": 1.6,
+     "colour": "#f3e3c6",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "handle",
+     "at": [
+      -7.5,
+      4.5
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "rim",
+     "at": [
+      -4.5,
+      10
+     ],
+     "dir": 180,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "foot",
+     "at": [
+      0,
+      0
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te karrigia",
+   "go": "chair.seat",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "ulet",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "cup.rim"
+  },
+  {
+   "id": "merr filxhanin",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "cup.handle"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e çon te goja",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "cup.handle"
+    ]
+   ],
+   "reach": [
+    [
+     "cup.rim",
+     "touch",
+     "mouth"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "pi",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "cup.handle"
+    ]
+   ],
+   "reach": [],
+   "do": [
+    "cup.rim",
+    "pour",
+    "mouth"
+   ],
+   "times": 2,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e lë",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "cup.handle"
+    ]
+   ],
+   "reach": [
+    [
+     "cup.foot",
+     "rest",
+     "table.mid"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "pushon",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "cup.rim"
+  }
+ ],
+ "leaves": true,
+ "look": [
+  "ulet para tavolinës",
+  "filxhani shkon te goja",
+  "e lë dhe ngrihet"
+ ],
+ "cannot": []
+}

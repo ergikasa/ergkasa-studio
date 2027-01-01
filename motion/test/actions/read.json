@@ -1,0 +1,586 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Victor merr librin nga komodina, kthehet te kolltuku, ulet dhe lexon.",
+ "title": "Një libër në mbrëmje",
+ "setting": {
+  "where": "indoors",
+  "back": "#8c9a94",
+  "ground": "#6f4c34",
+  "light": "night"
+ },
+ "mood": "calm",
+ "things": [
+  {
+   "id": "lamp",
+   "what": "llambë",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       140
+      ]
+     ],
+     "thick": 3,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -14,
+       0
+      ],
+      [
+       14,
+       4
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5d4029",
+     "front": false
+    },
+    {
+     "shape": "poly",
+     "points": [
+      [
+       -20,
+       138
+      ],
+      [
+       20,
+       138
+      ],
+      [
+       12,
+       168
+      ],
+      [
+       -12,
+       168
+      ]
+     ],
+     "thick": 0,
+     "colour": "#f0cf86",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      140
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "chair",
+   "what": "kolltuk",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 50,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       -34,
+       0
+      ],
+      [
+       30,
+       24
+      ]
+     ],
+     "thick": 0,
+     "colour": "#4f6f7a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -34,
+       24
+      ],
+      [
+       24,
+       45
+      ]
+     ],
+     "thick": 0,
+     "colour": "#6a8f9a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       20,
+       10
+      ],
+      [
+       38,
+       100
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5a7f8a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -34,
+       24
+      ],
+      [
+       22,
+       30
+      ]
+     ],
+     "thick": 0,
+     "colour": "#5a7f8a",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "seat",
+     "at": [
+      -6,
+      45
+     ],
+     "dir": 180,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "chest",
+   "what": "komodinë",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 120,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       62,
+       80
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8f6a48",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -3,
+       80
+      ],
+      [
+       65,
+       86
+      ]
+     ],
+     "thick": 0,
+     "colour": "#b58a5c",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       46
+      ],
+      [
+       56,
+       74
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a27a52",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       6,
+       10
+      ],
+      [
+       56,
+       40
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a27a52",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       31,
+       60
+      ]
+     ],
+     "thick": 2.2,
+     "colour": "#e7b94d",
+     "front": false
+    },
+    {
+     "shape": "round",
+     "points": [
+      [
+       31,
+       25
+      ]
+     ],
+     "thick": 2.2,
+     "colour": "#e7b94d",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      18,
+      86
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "book",
+   "what": "libër",
+   "fixed": false,
+   "stands": "chest.top",
+   "gap": 0,
+   "foot": [
+    2.5,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 0.6,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       24
+      ]
+     ],
+     "thick": 0,
+     "colour": "#a4453a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       1,
+       18
+      ],
+      [
+       4,
+       21
+      ]
+     ],
+     "thick": 0,
+     "colour": "#e7b94d",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "spine",
+     "at": [
+      2.5,
+      8
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "page",
+     "at": [
+      2.5,
+      14
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "foot",
+     "at": [
+      2.5,
+      0
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te komodina",
+   "go": "chest.top",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "merr librin",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "shkon te kolltuku",
+   "go": "chair.seat",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "ulet",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "ngre librin",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ]
+   ],
+   "reach": [
+    [
+     "book.page",
+     "touch",
+     "eyes"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "lexon",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ],
+    [
+     "book.page",
+     "touch",
+     "eyes"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "lexon më tej",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ],
+    [
+     "book.page",
+     "touch",
+     "eyes"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "vazhdon",
+   "go": "",
+   "keep": [
+    [
+     "hips",
+     "rest",
+     "chair.seat"
+    ],
+    [
+     "hand_near",
+     "hold",
+     "book.spine"
+    ],
+    [
+     "book.page",
+     "touch",
+     "eyes"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  }
+ ],
+ "leaves": false,
+ "look": [
+  "merr librin",
+  "kthehet mbrapa",
+  "ulet dhe lexon"
+ ],
+ "cannot": []
+}

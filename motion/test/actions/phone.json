@@ -1,0 +1,337 @@
+{
+ "possible": true,
+ "why_not": "",
+ "understood": "Nora merr telefonin nga tavolina, e çon te veshi, dëgjon, kthehet dhe del.",
+ "title": "Telefonata",
+ "setting": {
+  "where": "indoors",
+  "back": "#d3c4b8",
+  "ground": "#8a5f40",
+  "light": "evening"
+ },
+ "mood": "calm",
+ "things": [
+  {
+   "id": "table",
+   "what": "tavolinë",
+   "fixed": true,
+   "stands": "floor",
+   "gap": 0,
+   "foot": [
+    0,
+    0
+   ],
+   "tilt": 0,
+   "carry": 0,
+   "kg": 1,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "stick",
+     "points": [
+      [
+       -30.0,
+       0
+      ],
+      [
+       -30.0,
+       74
+      ]
+     ],
+     "thick": 5,
+     "colour": "#8f5f3a",
+     "front": false
+    },
+    {
+     "shape": "stick",
+     "points": [
+      [
+       30.0,
+       0
+      ],
+      [
+       30.0,
+       74
+      ]
+     ],
+     "thick": 5,
+     "colour": "#8f5f3a",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       -35.0,
+       72
+      ],
+      [
+       35.0,
+       78
+      ]
+     ],
+     "thick": 0,
+     "colour": "#8f5f3a",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "top",
+     "at": [
+      -10,
+      78
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  },
+  {
+   "id": "phone",
+   "what": "telefon",
+   "fixed": false,
+   "stands": "table.top",
+   "gap": 0,
+   "foot": [
+    -1.5,
+    0
+   ],
+   "tilt": 88,
+   "carry": 20,
+   "kg": 0.2,
+   "pours": null,
+   "parts": [
+    {
+     "shape": "box",
+     "points": [
+      [
+       -1.5,
+       -7
+      ],
+      [
+       1.5,
+       8
+      ]
+     ],
+     "thick": 0,
+     "colour": "#26282e",
+     "front": false
+    },
+    {
+     "shape": "box",
+     "points": [
+      [
+       0.8,
+       -5.5
+      ],
+      [
+       1.7,
+       6.5
+      ]
+     ],
+     "thick": 0,
+     "colour": "#9fd0e6",
+     "front": false
+    }
+   ],
+   "points": [
+    {
+     "name": "back",
+     "at": [
+      0,
+      0
+     ],
+     "dir": 90,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "speaker",
+     "at": [
+      0,
+      4
+     ],
+     "dir": null,
+     "to": null,
+     "deep": 0,
+     "next": null
+    },
+    {
+     "name": "foot",
+     "at": [
+      0,
+      -7
+     ],
+     "dir": 8,
+     "to": null,
+     "deep": 0,
+     "next": null
+    }
+   ],
+   "later": null
+  }
+ ],
+ "stages": [
+  {
+   "id": "shkon te tavolina",
+   "go": "table.top",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "merr telefonin",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "phone.back"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e çon te veshi",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "phone.back"
+    ]
+   ],
+   "reach": [
+    [
+     "phone.speaker",
+     "touch",
+     "ear"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "dëgjon",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "phone.back"
+    ],
+    [
+     "phone.speaker",
+     "touch",
+     "ear"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "dëgjon më tej",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "phone.back"
+    ],
+    [
+     "phone.speaker",
+     "touch",
+     "ear"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "flet",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "phone.back"
+    ],
+    [
+     "phone.speaker",
+     "touch",
+     "ear"
+    ]
+   ],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "e lë",
+   "go": "",
+   "keep": [
+    [
+     "hand_near",
+     "hold",
+     "phone.back"
+    ]
+   ],
+   "reach": [
+    [
+     "phone.foot",
+     "rest",
+     "table.top"
+    ]
+   ],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": ""
+  },
+  {
+   "id": "mendohet",
+   "go": "",
+   "keep": [],
+   "reach": [],
+   "do": [],
+   "times": 1,
+   "much": "full",
+   "effort": "light",
+   "look": "table.top"
+  }
+ ],
+ "leaves": true,
+ "look": [
+  "telefoni te veshi"
+ ],
+ "cannot": []
+}
