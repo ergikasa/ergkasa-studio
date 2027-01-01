@@ -27,6 +27,7 @@
     "voices": "pnpm --filter @erkasa/ai-worker voices",
     "worker": "pnpm --filter @erkasa/ai-worker worker",
     "action": "node tools/action.mjs",
+    "story": "node tools/story.mjs",
     "character:create": "node tools/run-python.mjs tools/character-gen/create.py",
     "assets:validate": "node tools/run-python.mjs tools/asset-validate/validate.py",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm assets:validate",

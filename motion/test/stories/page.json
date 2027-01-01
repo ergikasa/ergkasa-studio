@@ -1,0 +1,2848 @@
+[
+ {
+  "possible": true,
+  "why_not": "",
+  "title": "The page she kept avoiding",
+  "idea": "Putting things off is often about the feeling a task gives, so a small, bad start is enough.",
+  "scenes": [
+   {
+    "id": "page",
+    "who": "mira",
+    "same_place": false,
+    "wish": "Mira walks to her desk in the morning, sits down and looks at an empty page.",
+    "lines": [
+     {
+      "say": "One page. That's all she has to write today.",
+      "feel": "glad"
+     },
+     {
+      "say": "So why does it suddenly feel so heavy?",
+      "feel": "worried"
+     }
+    ]
+   },
+   {
+    "id": "plant",
+    "who": "mira",
+    "same_place": true,
+    "wish": "Mira takes the watering can, waters the plant and puts the can back.",
+    "lines": [
+     {
+      "say": "Suddenly, the plant needs water.",
+      "feel": "glad"
+     },
+     {
+      "say": "Not later. Now.",
+      "feel": "calm"
+     }
+    ]
+   },
+   {
+    "id": "floor",
+    "who": "mira",
+    "same_place": true,
+    "wish": "Mira takes the broom and sweeps the floor.",
+    "lines": [
+     {
+      "say": "Then the floor. It has never looked this dirty.",
+      "feel": "annoyed"
+     },
+     {
+      "say": "It feels like work. That's the trick.",
+      "feel": "glad"
+     }
+    ]
+   },
+   {
+    "id": "coffee",
+    "who": "mira",
+    "same_place": true,
+    "wish": "Mira sits at her desk again in the evening and drinks coffee beside the empty page.",
+    "lines": [
+     {
+      "say": "Then a coffee, to focus.",
+      "feel": "glad"
+     },
+     {
+      "say": "She isn't lazy. She has been busy all day.",
+      "feel": "sad"
+     }
+    ]
+   },
+   {
+    "id": "night",
+    "who": "mira",
+    "same_place": true,
+    "wish": "At night Mira sits at the desk, takes the pen and writes on the page.",
+    "lines": [
+     {
+      "say": "The page was never the hard part. The feeling was.",
+      "feel": "worried"
+     },
+     {
+      "say": "So tonight, she writes one bad sentence.",
+      "feel": "calm"
+     },
+     {
+      "say": "Just one. And the page isn't empty anymore.",
+      "feel": "glad"
+     }
+    ]
+   }
+  ],
+  "cannot": [],
+  "facts": [
+   "People often put a task off because of the feeling it gives them, not because they are lazy."
+  ]
+ },
+ {
+  "possible": true,
+  "why_not": "",
+  "understood": "Mira sits down at the desk and looks at the empty page.",
+  "title": "An empty page",
+  "setting": {
+   "where": "indoors",
+   "back": "#dccdb4",
+   "ground": "#a06e45",
+   "light": "day"
+  },
+  "mood": "calm",
+  "things": [
+   {
+    "id": "chair",
+    "what": "chair",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 0,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        17,
+        0
+       ],
+       [
+        17,
+        42
+       ]
+      ],
+      "thick": 4,
+      "colour": "#8f5f3a",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -17,
+        0
+       ],
+       [
+        -17,
+        42
+       ]
+      ],
+      "thick": 4,
+      "colour": "#8f5f3a",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -21,
+        41
+       ],
+       [
+        21,
+        46
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8f5f3a",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -18,
+        46
+       ],
+       [
+        -22,
+        92
+       ]
+      ],
+      "thick": 4.5,
+      "colour": "#8f5f3a",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -17,
+        68
+       ],
+       [
+        -24,
+        88
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8f5f3a",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "seat",
+      "at": [
+       0,
+       46
+      ],
+      "dir": 0,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "desk",
+    "what": "desk with an empty page",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 13,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -53.0,
+        0
+       ],
+       [
+        -53.0,
+        70
+       ]
+      ],
+      "thick": 5,
+      "colour": "#a9794e",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        53.0,
+        0
+       ],
+       [
+        53.0,
+        70
+       ]
+      ],
+      "thick": 5,
+      "colour": "#a9794e",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -58.0,
+        68
+       ],
+       [
+        58.0,
+        74
+       ]
+      ],
+      "thick": 0,
+      "colour": "#a9794e",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        30,
+        52
+       ],
+       [
+        52,
+        67
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8f6340",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        -46,
+        74
+       ],
+       [
+        -18,
+        74
+       ],
+       [
+        -15,
+        76.4
+       ],
+       [
+        -43,
+        76.4
+       ]
+      ],
+      "thick": 0,
+      "colour": "#fbf6ea",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "edge",
+      "at": [
+       -50,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "page",
+      "at": [
+       -43,
+       75.6
+      ],
+      "dir": 90,
+      "to": [
+       -26,
+       75.6
+      ],
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "pen",
+      "at": [
+       -9,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "cup",
+      "at": [
+       2,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "lamp",
+      "at": [
+       40,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "lamp",
+    "what": "lamp",
+    "fixed": true,
+    "stands": "desk.lamp",
+    "gap": 0,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "box",
+      "points": [
+       [
+        -9,
+        0
+       ],
+       [
+        9,
+        3
+       ]
+      ],
+      "thick": 0,
+      "colour": "#3f5560",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        3
+       ],
+       [
+        8,
+        26
+       ]
+      ],
+      "thick": 2,
+      "colour": "#3f5560",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        8,
+        26
+       ],
+       [
+        -8,
+        42
+       ]
+      ],
+      "thick": 2,
+      "colour": "#3f5560",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        -16,
+        34
+       ],
+       [
+        -2,
+        46
+       ],
+       [
+        4,
+        38
+       ],
+       [
+        -14,
+        28
+       ]
+      ],
+      "thick": 0,
+      "colour": "#e0a84a",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "top",
+      "at": [
+       0,
+       42
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "pen",
+    "what": "pen",
+    "fixed": false,
+    "stands": "desk.pen",
+    "gap": 0,
+    "foot": [
+     -0.8,
+     0
+    ],
+    "tilt": -88,
+    "carry": 20,
+    "kg": 0.05,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        14
+       ]
+      ],
+      "thick": 1.5,
+      "colour": "#2f4a8a",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "thick": 0.8,
+      "colour": "#2b211c",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "grip",
+      "at": [
+       0,
+       4.5
+      ],
+      "dir": 90,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "tip",
+      "at": [
+       0,
+       0
+      ],
+      "dir": -32,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   }
+  ],
+  "stages": [
+   {
+    "id": "goes to the chair",
+    "go": "chair.seat",
+    "keep": [],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "sits",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "lays a hand on the desk",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ]
+    ],
+    "reach": [
+     [
+      "hand_near",
+      "touch",
+      "desk.edge"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "looks",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "touch",
+      "desk.edge"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "looks on",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "touch",
+      "desk.edge"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "still looks",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "touch",
+      "desk.edge"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   }
+  ],
+  "leaves": false,
+  "look": [
+   "Mira sits down at the desk and looks at the empty page."
+  ],
+  "cannot": [],
+  "shots": [
+   {
+    "stage": "sits",
+    "size": "whole",
+    "on": "desk"
+   },
+   {
+    "stage": "looks on",
+    "size": "near",
+    "on": "face"
+   }
+  ]
+ },
+ {
+  "possible": true,
+  "why_not": "",
+  "understood": "Mira waters the plant.",
+  "title": "The plant",
+  "setting": {
+   "where": "indoors",
+   "back": "#dccdb4",
+   "ground": "#a06e45",
+   "light": "day"
+  },
+  "mood": "glad",
+  "things": [
+   {
+    "id": "stool",
+    "what": "small table",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 110,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -27.0,
+        0
+       ],
+       [
+        -27.0,
+        66
+       ]
+      ],
+      "thick": 5,
+      "colour": "#8f6a48",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        27.0,
+        0
+       ],
+       [
+        27.0,
+        66
+       ]
+      ],
+      "thick": 5,
+      "colour": "#8f6a48",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -32.0,
+        64
+       ],
+       [
+        32.0,
+        70
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8f6a48",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "top",
+      "at": [
+       0,
+       70
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "can",
+    "what": "watering can",
+    "fixed": false,
+    "stands": "stool.top",
+    "gap": 0,
+    "foot": [
+     0,
+     -22
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1.5,
+    "pours": "#8fc3dd",
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -9,
+        2
+       ],
+       [
+        0,
+        8
+       ]
+      ],
+      "thick": 3,
+      "colour": "#4f7f7b",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        8
+       ],
+       [
+        9,
+        2
+       ]
+      ],
+      "thick": 3,
+      "colour": "#4f7f7b",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        8,
+        -14
+       ],
+       [
+        30,
+        -1
+       ],
+       [
+        32,
+        -4
+       ],
+       [
+        9,
+        -20
+       ]
+      ],
+      "thick": 0,
+      "colour": "#6fa39e",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        29,
+        1
+       ],
+       [
+        34,
+        -1
+       ],
+       [
+        32,
+        -7
+       ],
+       [
+        28,
+        -5
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8fc0ba",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -11,
+        -22
+       ],
+       [
+        11,
+        1
+       ]
+      ],
+      "thick": 0,
+      "colour": "#6fa39e",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "handle",
+      "at": [
+       0,
+       8
+      ],
+      "dir": 90,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "spout",
+      "at": [
+       33,
+       -3
+      ],
+      "dir": 0,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "foot",
+      "at": [
+       0,
+       -22
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "plant",
+    "what": "plant",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 75,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        82
+       ],
+       [
+        -16.799999999999997,
+        100.2
+       ]
+      ],
+      "thick": 2.6,
+      "colour": "#9a9a50",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        82
+       ],
+       [
+        -7.699999999999999,
+        108.6
+       ]
+      ],
+      "thick": 2.6,
+      "colour": "#9a9a50",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        82
+       ],
+       [
+        3.5,
+        111.4
+       ]
+      ],
+      "thick": 2.6,
+      "colour": "#9a9a50",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        82
+       ],
+       [
+        14.7,
+        104.4
+       ]
+      ],
+      "thick": 2.6,
+      "colour": "#9a9a50",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -16,
+        0
+       ],
+       [
+        -12,
+        55
+       ]
+      ],
+      "thick": 3,
+      "colour": "#8a6440",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        16,
+        0
+       ],
+       [
+        12,
+        55
+       ]
+      ],
+      "thick": 3,
+      "colour": "#8a6440",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -20,
+        54
+       ],
+       [
+        20,
+        58
+       ]
+      ],
+      "thick": 0,
+      "colour": "#a27a52",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        -13,
+        82
+       ],
+       [
+        13,
+        82
+       ],
+       [
+        9,
+        58
+       ],
+       [
+        -9,
+        58
+       ]
+      ],
+      "thick": 0,
+      "colour": "#c4663f",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -15,
+        79
+       ],
+       [
+        15,
+        85
+       ]
+      ],
+      "thick": 0,
+      "colour": "#d97c50",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "soil",
+      "at": [
+       0,
+       85
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": {
+     "stage": "waters it",
+     "parts": [
+      {
+       "shape": "stick",
+       "points": [
+        [
+         0,
+         82
+        ],
+        [
+         -24,
+         108
+        ]
+       ],
+       "thick": 2.6,
+       "colour": "#5aa050",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         0,
+         82
+        ],
+        [
+         -11,
+         120
+        ]
+       ],
+       "thick": 2.6,
+       "colour": "#5aa050",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         0,
+         82
+        ],
+        [
+         5,
+         124
+        ]
+       ],
+       "thick": 2.6,
+       "colour": "#5aa050",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         0,
+         82
+        ],
+        [
+         21,
+         114
+        ]
+       ],
+       "thick": 2.6,
+       "colour": "#5aa050",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         -16,
+         0
+        ],
+        [
+         -12,
+         55
+        ]
+       ],
+       "thick": 3,
+       "colour": "#8a6440",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         16,
+         0
+        ],
+        [
+         12,
+         55
+        ]
+       ],
+       "thick": 3,
+       "colour": "#8a6440",
+       "front": false
+      },
+      {
+       "shape": "box",
+       "points": [
+        [
+         -20,
+         54
+        ],
+        [
+         20,
+         58
+        ]
+       ],
+       "thick": 0,
+       "colour": "#a27a52",
+       "front": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -13,
+         82
+        ],
+        [
+         13,
+         82
+        ],
+        [
+         9,
+         58
+        ],
+        [
+         -9,
+         58
+        ]
+       ],
+       "thick": 0,
+       "colour": "#c4663f",
+       "front": false
+      },
+      {
+       "shape": "box",
+       "points": [
+        [
+         -15,
+         79
+        ],
+        [
+         15,
+         85
+        ]
+       ],
+       "thick": 0,
+       "colour": "#d97c50",
+       "front": false
+      }
+     ]
+    }
+   }
+  ],
+  "stages": [
+   {
+    "id": "goes to the can",
+    "go": "stool.top",
+    "keep": [],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "takes the can",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "can.handle"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "goes to the plant",
+    "go": "plant.soil",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "can.handle"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "lifts it over the plant",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "can.handle"
+     ]
+    ],
+    "reach": [
+     [
+      "can.spout",
+      "above",
+      "plant.soil"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "waters it",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "can.handle"
+     ]
+    ],
+    "reach": [],
+    "do": [
+     "can.spout",
+     "pour",
+     "plant.soil"
+    ],
+    "times": 3,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "goes back",
+    "go": "stool.top",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "can.handle"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "puts it down",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "can.handle"
+     ]
+    ],
+    "reach": [
+     [
+      "can.foot",
+      "rest",
+      "stool.top"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "looks at it",
+    "go": "",
+    "keep": [],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "plant.soil"
+   }
+  ],
+  "leaves": false,
+  "look": [
+   "Mira waters the plant."
+  ],
+  "cannot": [],
+  "shots": [
+   {
+    "stage": "takes the can",
+    "size": "whole",
+    "on": "can"
+   },
+   {
+    "stage": "waters it",
+    "size": "half",
+    "on": "plant"
+   }
+  ]
+ },
+ {
+  "possible": true,
+  "why_not": "",
+  "understood": "Mira sweeps the floor.",
+  "title": "The floor",
+  "setting": {
+   "where": "indoors",
+   "back": "#dccdb4",
+   "ground": "#a06e45",
+   "light": "day"
+  },
+  "mood": "glad",
+  "things": [
+   {
+    "id": "broom",
+    "what": "broom",
+    "fixed": false,
+    "stands": "floor",
+    "gap": 90,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": -7,
+    "carry": 12,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        0,
+        10
+       ],
+       [
+        0,
+        138
+       ]
+      ],
+      "thick": 3,
+      "colour": "#c99a5e",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        -5,
+        15
+       ],
+       [
+        5,
+        15
+       ],
+       [
+        15,
+        0
+       ],
+       [
+        -15,
+        0
+       ]
+      ],
+      "thick": 0,
+      "colour": "#d9b45a",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -6,
+        13
+       ],
+       [
+        6,
+        19
+       ]
+      ],
+      "thick": 0,
+      "colour": "#a4453a",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "upper",
+      "at": [
+       0,
+       122
+      ],
+      "dir": 90,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "lower",
+      "at": [
+       0,
+       84
+      ],
+      "dir": 90,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "brush",
+      "at": [
+       0,
+       0
+      ],
+      "dir": -25,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "end",
+      "at": [
+       0,
+       0
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "chest",
+    "what": "chest of drawers",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 14,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "box",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        70,
+        78
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8f6a48",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -3,
+        78
+       ],
+       [
+        73,
+        84
+       ]
+      ],
+      "thick": 0,
+      "colour": "#b58a5c",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        6,
+        44
+       ],
+       [
+        64,
+        72
+       ]
+      ],
+      "thick": 0,
+      "colour": "#a27a52",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        6,
+        10
+       ],
+       [
+        64,
+        38
+       ]
+      ],
+      "thick": 0,
+      "colour": "#a27a52",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        35,
+        58
+       ]
+      ],
+      "thick": 2.2,
+      "colour": "#e7b94d",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        35,
+        24
+       ]
+      ],
+      "thick": 2.2,
+      "colour": "#e7b94d",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "top",
+      "at": [
+       35,
+       84
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   },
+   {
+    "id": "dust",
+    "what": "dust and bits of paper",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 95,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "round",
+      "points": [
+       [
+        6,
+        2
+       ]
+      ],
+      "thick": 2.2,
+      "colour": "#6b5a4a",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        17,
+        1
+       ]
+      ],
+      "thick": 1.4,
+      "colour": "#8d7a66",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        27,
+        3
+       ]
+      ],
+      "thick": 2.6,
+      "colour": "#e9e2d0",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        38,
+        1
+       ]
+      ],
+      "thick": 1.6,
+      "colour": "#6b5a4a",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        49,
+        2
+       ]
+      ],
+      "thick": 2.2,
+      "colour": "#7a6856",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        60,
+        1
+       ]
+      ],
+      "thick": 1.5,
+      "colour": "#e9e2d0",
+      "front": false
+     },
+     {
+      "shape": "round",
+      "points": [
+       [
+        68,
+        3
+       ]
+      ],
+      "thick": 2,
+      "colour": "#8d7a66",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "floor",
+      "at": [
+       0,
+       0
+      ],
+      "dir": 90,
+      "to": [
+       70,
+       0
+      ],
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": {
+     "stage": "sweeps",
+     "parts": [
+      {
+       "shape": "round",
+       "points": [
+        [
+         70,
+         2
+        ]
+       ],
+       "thick": 2.2,
+       "colour": "#6b5a4a",
+       "front": false
+      },
+      {
+       "shape": "round",
+       "points": [
+        [
+         73,
+         1
+        ]
+       ],
+       "thick": 1.4,
+       "colour": "#8d7a66",
+       "front": false
+      },
+      {
+       "shape": "round",
+       "points": [
+        [
+         76,
+         4
+        ]
+       ],
+       "thick": 2.6,
+       "colour": "#e9e2d0",
+       "front": false
+      },
+      {
+       "shape": "round",
+       "points": [
+        [
+         74,
+         6
+        ]
+       ],
+       "thick": 1.6,
+       "colour": "#6b5a4a",
+       "front": false
+      },
+      {
+       "shape": "round",
+       "points": [
+        [
+         79,
+         2
+        ]
+       ],
+       "thick": 2.2,
+       "colour": "#7a6856",
+       "front": false
+      },
+      {
+       "shape": "round",
+       "points": [
+        [
+         82,
+         1
+        ]
+       ],
+       "thick": 1.5,
+       "colour": "#e9e2d0",
+       "front": false
+      },
+      {
+       "shape": "round",
+       "points": [
+        [
+         78,
+         6
+        ]
+       ],
+       "thick": 2,
+       "colour": "#8d7a66",
+       "front": false
+      }
+     ]
+    }
+   }
+  ],
+  "stages": [
+   {
+    "id": "goes to the broom",
+    "go": "broom.lower",
+    "keep": [],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "takes the broom",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "broom.lower"
+     ],
+     [
+      "hand_far",
+      "hold",
+      "broom.upper"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "goes to the dust",
+    "go": "dust.floor",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "broom.lower"
+     ],
+     [
+      "hand_far",
+      "hold",
+      "broom.upper"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "lowers the broom",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "broom.lower"
+     ],
+     [
+      "hand_far",
+      "hold",
+      "broom.upper"
+     ]
+    ],
+    "reach": [
+     [
+      "broom.brush",
+      "touch",
+      "dust.floor"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "dust.floor"
+   },
+   {
+    "id": "sweeps",
+    "go": "",
+    "keep": [
+     [
+      "hand_near",
+      "hold",
+      "broom.lower"
+     ],
+     [
+      "hand_far",
+      "hold",
+      "broom.upper"
+     ]
+    ],
+    "reach": [],
+    "do": [
+     "broom.brush",
+     "slide",
+     "dust.floor"
+    ],
+    "times": 6,
+    "much": "full",
+    "effort": "light",
+    "look": "dust.floor"
+   }
+  ],
+  "leaves": false,
+  "look": [
+   "Mira sweeps the floor."
+  ],
+  "cannot": [],
+  "shots": [
+   {
+    "stage": "goes to the dust",
+    "size": "whole",
+    "on": "face"
+   },
+   {
+    "stage": "sweeps",
+    "size": "half",
+    "on": "face"
+   }
+  ]
+ },
+ {
+  "possible": true,
+  "why_not": "",
+  "understood": "Mira drinks coffee beside the empty page.",
+  "title": "A coffee",
+  "setting": {
+   "where": "indoors",
+   "back": "#dccdb4",
+   "ground": "#a06e45",
+   "light": "evening"
+  },
+  "mood": "calm",
+  "things": [
+   {
+    "id": "cup",
+    "what": "cup",
+    "fixed": false,
+    "stands": "desk.cup",
+    "gap": 0,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 0.3,
+    "pours": "#7a4a2a",
+    "parts": [
+     {
+      "shape": "box",
+      "points": [
+       [
+        -4.5,
+        0
+       ],
+       [
+        4.5,
+        10
+       ]
+      ],
+      "thick": 0,
+      "colour": "#f3e3c6",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -4.5,
+        8.2
+       ],
+       [
+        4.5,
+        10
+       ]
+      ],
+      "thick": 0,
+      "colour": "#c9835c",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -4.5,
+        8
+       ],
+       [
+        -8,
+        6.5
+       ]
+      ],
+      "thick": 1.6,
+      "colour": "#f3e3c6",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -8,
+        6.5
+       ],
+       [
+        -7,
+        2.5
+       ]
+      ],
+      "thick": 1.6,
+      "colour": "#f3e3c6",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -7,
+        2.5
+       ],
+       [
+        -4.5,
+        2
+       ]
+      ],
+      "thick": 1.6,
+      "colour": "#f3e3c6",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "handle",
+      "at": [
+       -7.5,
+       4.5
+      ],
+      "dir": 90,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "rim",
+      "at": [
+       -4.5,
+       10
+      ],
+      "dir": 180,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "foot",
+      "at": [
+       0,
+       0
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": null
+   }
+  ],
+  "stages": [
+   {
+    "id": "goes to the chair",
+    "go": "chair.seat",
+    "keep": [],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "sits",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "takes the cup",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "cup.handle"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "lifts it",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "cup.handle"
+     ]
+    ],
+    "reach": [
+     [
+      "cup.rim",
+      "touch",
+      "mouth"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "drinks",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "cup.handle"
+     ]
+    ],
+    "reach": [],
+    "do": [
+     "cup.rim",
+     "pour",
+     "mouth"
+    ],
+    "times": 2,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "puts it down",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "cup.handle"
+     ]
+    ],
+    "reach": [
+     [
+      "cup.foot",
+      "rest",
+      "desk.cup"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "looks at the page",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "looks on",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   }
+  ],
+  "leaves": false,
+  "look": [
+   "Mira drinks coffee beside the empty page."
+  ],
+  "cannot": [],
+  "shots": [
+   {
+    "stage": "drinks",
+    "size": "half",
+    "on": "cup"
+   },
+   {
+    "stage": "looks at the page",
+    "size": "near",
+    "on": "face"
+   }
+  ]
+ },
+ {
+  "possible": true,
+  "why_not": "",
+  "understood": "Mira takes the pen and writes one line.",
+  "title": "One bad sentence",
+  "setting": {
+   "where": "indoors",
+   "back": "#a9a7a0",
+   "ground": "#7d5638",
+   "light": "night"
+  },
+  "mood": "calm",
+  "things": [
+   {
+    "id": "desk",
+    "what": "desk with an empty page",
+    "fixed": true,
+    "stands": "floor",
+    "gap": 13,
+    "foot": [
+     0,
+     0
+    ],
+    "tilt": 0,
+    "carry": 0,
+    "kg": 1,
+    "pours": null,
+    "parts": [
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -53.0,
+        0
+       ],
+       [
+        -53.0,
+        70
+       ]
+      ],
+      "thick": 5,
+      "colour": "#a9794e",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        53.0,
+        0
+       ],
+       [
+        53.0,
+        70
+       ]
+      ],
+      "thick": 5,
+      "colour": "#a9794e",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        -58.0,
+        68
+       ],
+       [
+        58.0,
+        74
+       ]
+      ],
+      "thick": 0,
+      "colour": "#a9794e",
+      "front": false
+     },
+     {
+      "shape": "box",
+      "points": [
+       [
+        30,
+        52
+       ],
+       [
+        52,
+        67
+       ]
+      ],
+      "thick": 0,
+      "colour": "#8f6340",
+      "front": false
+     },
+     {
+      "shape": "poly",
+      "points": [
+       [
+        -46,
+        74
+       ],
+       [
+        -18,
+        74
+       ],
+       [
+        -15,
+        76.4
+       ],
+       [
+        -43,
+        76.4
+       ]
+      ],
+      "thick": 0,
+      "colour": "#fbf6ea",
+      "front": false
+     },
+     {
+      "shape": "stick",
+      "points": [
+       [
+        -43,
+        75.4
+       ],
+       [
+        -42.8,
+        75.4
+       ]
+      ],
+      "thick": 0.7,
+      "colour": "#3a4a7a",
+      "front": false
+     }
+    ],
+    "points": [
+     {
+      "name": "edge",
+      "at": [
+       -50,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "page",
+      "at": [
+       -43,
+       75.6
+      ],
+      "dir": 90,
+      "to": [
+       -26,
+       75.6
+      ],
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "pen",
+      "at": [
+       -9,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "cup",
+      "at": [
+       2,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     },
+     {
+      "name": "lamp",
+      "at": [
+       40,
+       74
+      ],
+      "dir": null,
+      "to": null,
+      "deep": 0,
+      "next": null
+     }
+    ],
+    "later": {
+     "stage": "writes",
+     "parts": [
+      {
+       "shape": "stick",
+       "points": [
+        [
+         -53.0,
+         0
+        ],
+        [
+         -53.0,
+         70
+        ]
+       ],
+       "thick": 5,
+       "colour": "#a9794e",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         53.0,
+         0
+        ],
+        [
+         53.0,
+         70
+        ]
+       ],
+       "thick": 5,
+       "colour": "#a9794e",
+       "front": false
+      },
+      {
+       "shape": "box",
+       "points": [
+        [
+         -58.0,
+         68
+        ],
+        [
+         58.0,
+         74
+        ]
+       ],
+       "thick": 0,
+       "colour": "#a9794e",
+       "front": false
+      },
+      {
+       "shape": "box",
+       "points": [
+        [
+         30,
+         52
+        ],
+        [
+         52,
+         67
+        ]
+       ],
+       "thick": 0,
+       "colour": "#8f6340",
+       "front": false
+      },
+      {
+       "shape": "poly",
+       "points": [
+        [
+         -46,
+         74
+        ],
+        [
+         -18,
+         74
+        ],
+        [
+         -15,
+         76.4
+        ],
+        [
+         -43,
+         76.4
+        ]
+       ],
+       "thick": 0,
+       "colour": "#fbf6ea",
+       "front": false
+      },
+      {
+       "shape": "stick",
+       "points": [
+        [
+         -43,
+         75.4
+        ],
+        [
+         -24,
+         75.4
+        ]
+       ],
+       "thick": 0.7,
+       "colour": "#3a4a7a",
+       "front": false
+      }
+     ]
+    }
+   }
+  ],
+  "stages": [
+   {
+    "id": "goes to the chair",
+    "go": "chair.seat",
+    "keep": [],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "sits",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "takes the pen",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "pen.grip"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "sets it on the page",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "pen.grip"
+     ]
+    ],
+    "reach": [
+     [
+      "pen.tip",
+      "touch",
+      "desk.page"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": ""
+   },
+   {
+    "id": "writes",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "pen.grip"
+     ]
+    ],
+    "reach": [],
+    "do": [
+     "pen.tip",
+     "slide",
+     "desk.page"
+    ],
+    "times": 4,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "lifts the pen",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "pen.grip"
+     ]
+    ],
+    "reach": [
+     [
+      "pen.grip",
+      "touch",
+      "lap"
+     ]
+    ],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   },
+   {
+    "id": "looks at it",
+    "go": "",
+    "keep": [
+     [
+      "hips",
+      "rest",
+      "chair.seat"
+     ],
+     [
+      "hand_near",
+      "hold",
+      "pen.grip"
+     ]
+    ],
+    "reach": [],
+    "do": [],
+    "times": 1,
+    "much": "full",
+    "effort": "light",
+    "look": "desk.page"
+   }
+  ],
+  "leaves": false,
+  "look": [
+   "Mira takes the pen and writes one line."
+  ],
+  "cannot": [],
+  "shots": [
+   {
+    "stage": "sits",
+    "size": "whole",
+    "on": "desk"
+   },
+   {
+    "stage": "writes",
+    "size": "near",
+    "on": "pen"
+   },
+   {
+    "stage": "looks at it",
+    "size": "half",
+    "on": "face"
+   }
+  ]
+ }
+]
